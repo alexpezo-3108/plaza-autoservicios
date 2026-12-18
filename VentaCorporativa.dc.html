@@ -409,7 +409,7 @@ class Component extends DCLogic {
     ['Aliados', 'Aliados.dc.html'], ['Trabaja con nosotros', 'Trabaja.dc.html']
   ];
 
-  stats = [['', 33, '', 'Tiendas activas'], ['', 15, '', 'Distritos'], ['', 6, '', 'Provincias'], ['', 19, '', 'Años en el Norte Chico']];
+  stats = [['', 34, '', 'Tiendas activas'], ['', 15, '', 'Distritos'], ['', 6, '', 'Provincias'], ['', 19, '', 'Años en el Norte Chico']];
   fav = [5, 4, 5, 3, 4, 5].map((nt, k) => ({
     title: 'Ejemplo ' + (k + 1),
     tags: Array.from({ length: nt }, (_, j) => 'Etiqueta ' + (j + 1)),
@@ -1728,7 +1728,7 @@ class Component extends DCLogic {
   alVals(w) {
     const s = this.state, xl = w >= 1024, md = w >= 640, I = this.alI;
     const P = s.alP ?? 0, t = s.paT || 0, vi = s.vmI ?? 1;
-    const stats = [['', 33, '', 'Tiendas activas'], ['', 6, '', 'Provincias'], ['+', 15, 'k', 'Transacciones diarias'], ['+', 5, 'k', 'SKU activos'], ['', 100, '', 'Tiendas al 2030']];
+    const stats = [['', 34, '', 'Tiendas activas'], ['', 6, '', 'Provincias'], ['+', 15, 'k', 'Transacciones diarias'], ['+', 5, 'k', 'SKU activos'], ['', 100, '', 'Tiendas al 2030']];
     const fmts = [
       ['Plaza Market Súper Ahorro', 'Nuestro formato más grande.', 'Mayor amplitud de surtido y enfoque en ahorro para compras de abastecimiento.', ['15+ tiendas', 'Surtido +3K SKUs', 'Zonas urbanas']],
       ['Plaza Market', 'Nuestro formato de barrio.', 'Surtido balanceado y atención cercana para las compras del día a día de cada familia.', ['10+ tiendas', 'Surtido +2K SKUs', 'Barrios residenciales']],

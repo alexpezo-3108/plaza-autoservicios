@@ -8,14 +8,14 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261218">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Light'),url('assets/fonts/MalmoSans-Light.woff2') format('woff2');font-weight:300;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans'),url('assets/fonts/MalmoSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Medium'),url('assets/fonts/MalmoSans-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans SemiBold'),url('assets/fonts/MalmoSans-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Bold'),url('assets/fonts/MalmoSans-Bold.woff2') format('woff2');font-weight:700 800;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Light'),url('assets/fonts/MalmoSans-Light.woff2?v=20261218') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans'),url('assets/fonts/MalmoSans-Regular.woff2?v=20261218') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Medium'),url('assets/fonts/MalmoSans-Medium.woff2?v=20261218') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans SemiBold'),url('assets/fonts/MalmoSans-SemiBold.woff2?v=20261218') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Bold'),url('assets/fonts/MalmoSans-Bold.woff2?v=20261218') format('woff2');font-weight:700 800;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Malmo Sans',system-ui,sans-serif;background:#F7F7F6;color:#1C1A19;-webkit-font-smoothing:antialiased}
 a{color:#E1251B}
@@ -26,7 +26,7 @@ a:hover{color:#B81B10}
   <header style="display:flex; flex-direction:column; gap:10px">
     <span style="font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#E1251B">Plaza Autoservicios · Para desarrollo</span>
     <h1 style="margin:0; font-size:clamp(28px, 3.8vw, 50px); font-weight:800; line-height:1.15; text-transform:uppercase">Guía de estilos</h1>
-    <p style="margin:0; max-width:640px; font-size:16px; line-height:1.6; font-weight:300; color:#3A3836">Estilos de texto y colores que usa todo el sitio. Cada estilo tiene un nombre de clase sugerido para WordPress; el archivo <code>assets/estilos-plaza.css</code> los trae listos.</p>
+    <p style="margin:0; max-width:640px; font-size:16px; line-height:1.6; font-weight:300; color:#3A3836">Estilos de texto y colores que usa todo el sitio. Cada estilo tiene un nombre de clase sugerido para WordPress; el archivo <code>assets/estilos-plaza.css?v=20261218</code> los trae listos.</p>
   </header>
 
   <section style="display:flex; flex-direction:column; gap:16px">
@@ -78,7 +78,7 @@ class Component extends DCLogic {
     const S = (cls, size, w, lh, use, sample, o = {}) => ({ cls, size, w, lh, use, sample, ls: o.ls || 'normal', tt: o.tt || 'none', c: o.c || '#1C1A19', spec: ((m => m ? m[1].trim() + ' → ' + m[2].trim() : size)(size.match(/^clamp\(([^,]+),.*,\s*([^,]+)\)$/))) + ' · ' + w + ' · ' + lh });
     return {
       styles: [
-        S('.pz-display', 'clamp(32px, min(7vw, 7.2vh), 68px)', 800, '1.02', 'H1 del hero del Home', 'Somos de aquí. Somos Plaza.', { tt: 'uppercase', ls: '-0.015em' }),
+        S('.pz-display', 'clamp(32px, min(7vw, 7.2vh), 68px)', 800, '1.02', 'H1 del hero del Home', 'Somos Plaza.', { tt: 'uppercase', ls: '-0.015em' }),
         S('.pz-h1', 'clamp(28px, 3.8vw, 50px)', 800, '1.15', 'H1 del hero de las internas', 'Trabaja con nosotros', { tt: 'uppercase', ls: '-0.01em' }),
         S('.pz-h2-a', 'clamp(28px, 2.5vw, 42px)', 300, '1.04', 'H2, línea 1', 'Categorías que', { tt: 'uppercase', ls: '-0.01em' }),
         S('.pz-h2-b', 'clamp(36px, 3.33vw, 56px)', 800, '1.04', 'H2, línea 2', 'Manejamos', { tt: 'uppercase', ls: '-0.015em', c: '#E1251B' }),

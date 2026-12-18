@@ -8,19 +8,19 @@
 <body>
 <x-dc>
 <helmet>
-<script src="assets/confetti.js"></script>
-<script src="assets/delivery.js"></script>
-<script src="assets/navbar.js"></script>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="assets/confetti.js?v=20261218"></script>
+<script src="assets/delivery.js?v=20261218"></script>
+<script src="assets/navbar.js?v=20261218"></script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261218">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Light'),local('MalmoSans-Light'),url('assets/fonts/MalmoSans-Light.woff2') format('woff2');font-weight:300;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans'),local('MalmoSans-Regular'),url('assets/fonts/MalmoSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Medium'),local('MalmoSans-Medium'),url('assets/fonts/MalmoSans-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans SemiBold'),local('MalmoSans-SemiBold'),url('assets/fonts/MalmoSans-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Bold'),local('MalmoSans-Bold'),url('assets/fonts/MalmoSans-Bold.woff2') format('woff2');font-weight:700 800;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Light'),local('MalmoSans-Light'),url('assets/fonts/MalmoSans-Light.woff2?v=20261218') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans'),local('MalmoSans-Regular'),url('assets/fonts/MalmoSans-Regular.woff2?v=20261218') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Medium'),local('MalmoSans-Medium'),url('assets/fonts/MalmoSans-Medium.woff2?v=20261218') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans SemiBold'),local('MalmoSans-SemiBold'),url('assets/fonts/MalmoSans-SemiBold.woff2?v=20261218') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Bold'),local('MalmoSans-Bold'),url('assets/fonts/MalmoSans-Bold.woff2?v=20261218') format('woff2');font-weight:700 800;font-display:swap}
 *{box-sizing:border-box}
 input::placeholder,textarea::placeholder{color:#A3A09C;font-weight:300;opacity:1}
 :focus:not(:focus-visible){outline:none!important}
@@ -43,7 +43,7 @@ a:hover{color:#B81B10}
       <a href="Home.dc.html" aria-label="Plaza Autoservicios, ir al inicio" onMouseEnter="{{ logoIn }}" onMouseLeave="{{ logoOut }}" onFocus="{{ logoIn }}" onBlur="{{ logoOut }}" style="position:relative; flex:none; align-self:stretch; width:176px; display:flex; align-items:center; padding-left:16px; text-decoration:none; color:#fff" style-focus="outline:3px solid #FFC23D; outline-offset:-3px">
         <span aria-hidden="true" style="position:absolute; top:-1px; bottom:-1px; left:-1px; right:-14px; background:{{ logoStripeO }}; clip-path:{{ logoClipO }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1), background .4s ease"></span>
         <span aria-hidden="true" style="position:absolute; top:-1px; bottom:-1px; left:-1px; right:-14px; background:{{ logoStripe }}; clip-path:{{ logoClipR }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1) .04s, background .4s ease"></span>
-        <span style="position:relative; display:block; margin-top:-5px"><img src="assets/logo-plaza.svg" alt="" width="114" height="43" style="display:block; height:32px; width:auto; opacity:{{ logoWO }}; transition:opacity .4s ease"><img src="assets/logo-plaza-rojo.svg" alt="" width="114" height="43" style="position:absolute; inset:0; display:block; height:32px; width:auto; opacity:{{ logoRO }}; transition:opacity .4s ease"></span>
+        <span style="position:relative; display:block; margin-top:-5px"><img src="assets/logo-plaza.svg?v=20261218" alt="" width="114" height="43" style="display:block; height:32px; width:auto; opacity:{{ logoWO }}; transition:opacity .4s ease"><img src="assets/logo-plaza-rojo.svg?v=20261218" alt="" width="114" height="43" style="position:absolute; inset:0; display:block; height:32px; width:auto; opacity:{{ logoRO }}; transition:opacity .4s ease"></span>
       </a>
 
       <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
@@ -145,7 +145,7 @@ a:hover{color:#B81B10}
     <div data-reveal="0" style="display:grid; grid-template-columns:{{ ftCols }}; gap:{{ ftGap }}">
       <div style="display:flex; flex-direction:column; gap:24px; grid-column:{{ ftBrandSpan }}">
         <a href="Home.dc.html" aria-label="Plaza Autoservicios, ir al inicio" style="display:inline-flex; align-self:flex-start; border-radius:8px" style-focus="outline:3px solid #FF9015; outline-offset:4px">
-          <img src="assets/logo-plaza.svg" alt="" width="114" height="43" style="display:block; height:56px; width:auto"></img>
+          <img src="assets/logo-plaza.svg?v=20261218" alt="" width="114" height="43" style="display:block; height:56px; width:auto"></img>
         </a>
         <p style="margin:0; max-width:320px; font-size:18px; line-height:1.55; font-weight:300; color:#E4E2DF">Cerca de ti, cerca de tu familia. Siempre con lo que necesitas, <strong style="font-weight:600; color:#FFFFFF">siempre cerca.</strong></p>
       </div>
@@ -207,7 +207,7 @@ a:hover{color:#B81B10}
 
     <div aria-hidden="true" style="position:relative; margin:{{ ftArtMargin }}; display:flex; justify-content:center; pointer-events:none">
       <div style="position:relative; width:min(100%, 1240px)">
-        <img src="assets/footer-iglesia.png" alt="" style="display:block; width:100%; height:auto"></img>
+        <img src="assets/footer-iglesia.png?v=20261218" alt="" style="display:block; width:100%; height:auto"></img>
         <div ref="{{ ftStarRef }}" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none"><sc-for list="{{ ftStars }}" as="s" hint-placeholder-count="0">
           <span style="position:absolute; left:{{ s.x }}; top:{{ s.y }}; width:{{ s.size }}; height:{{ s.size }}; margin:{{ s.m }}; opacity:0; animation:estrella {{ s.dur }} ease-in-out {{ s.delay }} infinite">
             <sc-if value="{{ s.sparkle }}" hint-placeholder-val="{{ false }}">
@@ -294,7 +294,7 @@ class Component extends DCLogic {
     ['Tu tienda', 'siempre cerca', 'Nacimos en ', 'Huacho en 2007', ' y crecimos contigo. Hoy somos más de 30 tiendas con el mismo propósito: estar cerca cuando nos necesitas.'],
     ['Donde tu tiempo', 'vale más', 'Tiendas cercanas, tus marcas favoritas y todo lo que necesitas para hacer tu día más fácil.', '', ''],
     ['El Norte Chico', 'es nuestra casa', 'Y desde ', '2007', ' seguimos creciendo para estar cada vez más cerca de ti.'],
-    ['Somos de aquí.', 'Somos Plaza.', 'Nacimos en ', 'Huacho en 2007', ' y seguimos creciendo junto a las familias del Norte Chico.']
+    ['Somos Plaza.', '', 'Nacimos en ', 'Huacho en 2007', ' y seguimos creciendo junto a las familias del Norte Chico.']
   ].map(([titleBold, titleLight, textA, highlight, textB], k) => ({
     titleBold, titleLight, textA, highlight, textB,
     ctaLabel: 'Conoce nuestra historia', ctaHref: '#historia', imgLabel: 'IMAGEN HERO · SLIDE ' + (k + 1)
@@ -1037,9 +1037,9 @@ class Component extends DCLogic {
       trTextPad: wide ? 'clamp(40px, 4vw, 64px) 0' : '0 8px',
       trSunL: wide ? '52%' : '60%',
       trItems: [
-        ['assets/icono-g45.svg', 'Oportunidades de crecimiento', 'Desarrolla tu talento y crece con nosotros.'],
-        ['assets/icono-g46.svg', 'Buen ambiente de trabajo', 'Sé parte de un equipo cercano, dinámico y comprometido.'],
-        ['assets/icono-g47.svg', 'Oportunidades cerca de casa', 'Contamos con tiendas en distintas ciudades del Norte Chico para que puedas encontrar una oportunidad laboral cerca de ti.']
+        ['assets/icono-g45.svg?v=20261218', 'Oportunidades de crecimiento', 'Desarrolla tu talento y crece con nosotros.'],
+        ['assets/icono-g46.svg?v=20261218', 'Buen ambiente de trabajo', 'Sé parte de un equipo cercano, dinámico y comprometido.'],
+        ['assets/icono-g47.svg?v=20261218', 'Oportunidades cerca de casa', 'Contamos con tiendas en distintas ciudades del Norte Chico para que puedas encontrar una oportunidad laboral cerca de ti.']
       ].map(([icon, t, d], k) => ({ icon, t, d, sep: k < 2 ? '1.5px dashed #D3D1CE' : '0' })),
       trCtaIn: () => this.setState({ trCta: true }),
       trCtaOut: () => this.setState({ trCta: false }),
@@ -1512,9 +1512,9 @@ class Component extends DCLogic {
       cpConnPos: xl ? 'top:52px; left:calc(50% + 68px); right:calc(-50% + 52px); height:1.5px' : 'left:37px; top:88px; bottom:-30px; width:1.5px',
       cpDotPos: xl ? 'top:47.5px; left:calc(100% + 11px)' : 'left:33px; top:calc(100% + 1px)',
       cpSteps: [
-        ['Revisa las vacantes', 'Elige el puesto y la provincia que mejor se adapte a ti. Sin experiencia requerida.', 'assets/icono-cp-1.svg'],
-        ['Completa el formulario', 'Llena tus datos, adjunta tu CV y cuéntanos cómo te enteraste de la vacante.', 'assets/icono-cp-2.svg'],
-        ['RRHH te contacta', 'Nuestro equipo revisará tu postulación y se comunicará contigo en menos de 48 horas.', 'assets/icono-cp-3.svg']
+        ['Revisa las vacantes', 'Elige el puesto y la provincia que mejor se adapte a ti. Sin experiencia requerida.', 'assets/icono-cp-1.svg?v=20261218'],
+        ['Completa el formulario', 'Llena tus datos, adjunta tu CV y cuéntanos cómo te enteraste de la vacante.', 'assets/icono-cp-2.svg?v=20261218'],
+        ['RRHH te contacta', 'Nuestro equipo revisará tu postulación y se comunicará contigo en menos de 48 horas.', 'assets/icono-cp-3.svg?v=20261218']
       ].map(([t, d, icon], k) => ({ n: k + 1, t, d, icon, conn: k < 2, delay: k * 140, iF: this.state.cpHov === k ? 'brightness(0) invert(1)' : 'none', enter: () => this.setState({ cpHov: k }), leave: () => this.setState({ cpHov: null }) })),
       pfPad: xl ? 'clamp(40px, 4vw, 64px) clamp(32px, 4vw, 72px) clamp(40px, 4vw, 64px)' : '32px 20px',
       pfCols: xl ? 'minmax(0,1fr) minmax(0,1.05fr)' : 'minmax(0,1fr)',

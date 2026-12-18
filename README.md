@@ -1,49 +1,35 @@
-# Plaza Autoservicios — Sitio web (prototipo)
+# Plaza Autoservicios — Sitio web
 
-Sitio estático. No requiere build ni dependencias.
+Sitio estático exportado del diseño. No requiere build ni dependencias.
 
 ## Estructura
 ```
 /
-├── index.html                 → redirige a Home.dc.html
-├── Home.dc.html               → Inicio
-├── Conocenos.dc.html          → Conócenos
-├── Aliados.dc.html            → Aliados
-├── Trabaja.dc.html            → Trabaja con nosotros
-├── Vacantes.dc.html           → Vacantes
-├── Novedades.dc.html          → Blog
-├── NovedadDetalle.dc.html     → Entrada de blog
-├── Ubicaciones.dc.html        → Encontrar tienda
-├── VentaCorporativa.dc.html   → Venta corporativa
-├── Legal.dc.html              → Legales
-├── support.js                 → runtime de las páginas (requerido)
-├── vercel.json                → configuración de Vercel
+├── index.html                  → redirige a Home.dc.html
+├── Home.dc.html                → Inicio
+├── Conocenos.dc.html           → Conócenos
+├── Aliados.dc.html             → Aliados
+├── Trabaja.dc.html             → Trabaja con nosotros
+├── Vacantes.dc.html            → Vacantes
+├── Novedades.dc.html           → Blog
+├── NovedadDetalle.dc.html      → Entrada de blog
+├── Ubicaciones.dc.html         → Ubícanos
+├── VentaCorporativa.dc.html    → Venta corporativa
+├── Legal.dc.html               → Legales
+├── Guia de estilos.dc.html     → Guía de estilos
+├── support.js                  → runtime de las páginas (requerido)
+├── vercel.json                 → configuración de Vercel
 └── assets/
-    ├── fonts/                 → Malmo Sans (.woff2)
-    ├── *.svg                  → íconos, logo, decoraciones
-    ├── *.webp / *.png         → ilustraciones e imágenes
-    ├── mapa-norte-chico.json  → geometría del mapa
-    ├── delivery.js            → botón flotante Plazito en moto
-    └── confetti.js
+    ├── *.js / *.css            → navbar, botón delivery (Plazito), confetti, estilos
+    ├── *.svg / *.png           → íconos, logos, ilustraciones
+    ├── marcas/                 → logos de aliados
+    ├── reels/                  → portadas de reels
+    └── mapa-norte-chico.json   → geometría del mapa
 ```
 
-## Subir a GitHub
-```bash
-cd plaza-autoservicios
-git init
-git add .
-git commit -m "Sitio Plaza Autoservicios"
-git branch -M main
-git remote add origin https://github.com/USUARIO/plaza-autoservicios.git
-git push -u origin main
-```
-
-## Desplegar en Vercel
-1. vercel.com → **Add New → Project** → importar el repositorio.
-2. Framework Preset: **Other**. Build Command: *(vacío)*. Output Directory: *(vacío / raíz)*.
-3. **Deploy**. La raíz (/) abre Home.dc.html.
+## Vercel
+Framework Preset: **Other**, sin Build Command ni Output Directory. La raíz (/) abre Home.dc.html.
 
 ## Notas
-- Requiere conexión a internet (React se carga desde unpkg.com).
-- Formularios: demostración, sin backend conectado.
-- Imágenes fotográficas: referenciales (excepto Ubicanos).
+- React se carga desde unpkg.com (requiere internet).
+- La fuente Malmo Sans se espera en `assets/fonts/*.woff2`; si no está, se usa la fuente de respaldo.

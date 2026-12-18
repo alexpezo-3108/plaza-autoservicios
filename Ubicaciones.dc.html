@@ -8,19 +8,19 @@
 <body>
 <x-dc>
 <helmet>
-<script src="assets/confetti.js?v=20261218"></script>
-<script src="assets/delivery.js?v=20261218"></script>
-<script src="assets/navbar.js?v=20261218"></script>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261218">
+<script src="assets/confetti.js?v=20261218b"></script>
+<script src="assets/delivery.js?v=20261218b"></script>
+<script src="assets/navbar.js?v=20261218b"></script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261218b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Light'),local('MalmoSans-Light'),url('assets/fonts/MalmoSans-Light.woff2?v=20261218') format('woff2');font-weight:300;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans'),local('MalmoSans-Regular'),url('assets/fonts/MalmoSans-Regular.woff2?v=20261218') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Medium'),local('MalmoSans-Medium'),url('assets/fonts/MalmoSans-Medium.woff2?v=20261218') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans SemiBold'),local('MalmoSans-SemiBold'),url('assets/fonts/MalmoSans-SemiBold.woff2?v=20261218') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Bold'),local('MalmoSans-Bold'),url('assets/fonts/MalmoSans-Bold.woff2?v=20261218') format('woff2');font-weight:700 800;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Light'),local('MalmoSans-Light'),url('assets/fonts/MalmoSans-Light.woff2?v=20261218b') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans'),local('MalmoSans-Regular'),url('assets/fonts/MalmoSans-Regular.woff2?v=20261218b') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Medium'),local('MalmoSans-Medium'),url('assets/fonts/MalmoSans-Medium.woff2?v=20261218b') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans SemiBold'),local('MalmoSans-SemiBold'),url('assets/fonts/MalmoSans-SemiBold.woff2?v=20261218b') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Bold'),local('MalmoSans-Bold'),url('assets/fonts/MalmoSans-Bold.woff2?v=20261218b') format('woff2');font-weight:700 800;font-display:swap}
 *{box-sizing:border-box}
 input::placeholder,textarea::placeholder{color:#A3A09C;font-weight:300;opacity:1}
 :focus:not(:focus-visible){outline:none!important}
@@ -44,7 +44,7 @@ a:hover{color:#B81B10}
       <a href="Home.dc.html" aria-label="Plaza Autoservicios, ir al inicio" onMouseEnter="{{ logoIn }}" onMouseLeave="{{ logoOut }}" onFocus="{{ logoIn }}" onBlur="{{ logoOut }}" style="position:relative; flex:none; align-self:stretch; width:176px; display:flex; align-items:center; padding-left:16px; text-decoration:none; color:#fff" style-focus="outline:3px solid #FFC23D; outline-offset:-3px">
         <span aria-hidden="true" style="position:absolute; top:-1px; bottom:-1px; left:-1px; right:-14px; background:{{ logoStripeO }}; clip-path:{{ logoClipO }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1), background .4s ease"></span>
         <span aria-hidden="true" style="position:absolute; top:-1px; bottom:-1px; left:-1px; right:-14px; background:{{ logoStripe }}; clip-path:{{ logoClipR }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1) .04s, background .4s ease"></span>
-        <span style="position:relative; display:block; margin-top:-5px"><img src="assets/logo-plaza.svg?v=20261218" alt="" width="114" height="43" style="display:block; height:32px; width:auto; opacity:{{ logoWO }}; transition:opacity .4s ease"><img src="assets/logo-plaza-rojo.svg?v=20261218" alt="" width="114" height="43" style="position:absolute; inset:0; display:block; height:32px; width:auto; opacity:{{ logoRO }}; transition:opacity .4s ease"></span>
+        <span style="position:relative; display:block; margin-top:-5px"><img src="assets/logo-plaza.svg?v=20261218b" alt="" width="114" height="43" style="display:block; height:32px; width:auto; opacity:{{ logoWO }}; transition:opacity .4s ease"><img src="assets/logo-plaza-rojo.svg?v=20261218b" alt="" width="114" height="43" style="position:absolute; inset:0; display:block; height:32px; width:auto; opacity:{{ logoRO }}; transition:opacity .4s ease"></span>
       </a>
 
       <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
@@ -100,7 +100,7 @@ a:hover{color:#B81B10}
 
   <section id="inicio" data-screen-label="Hero Ubicaciones" aria-labelledby="ub-hero-titulo" tabindex="-1" style="position:relative; display:flex; min-height:{{ ubHeroH }}; overflow:hidden; background:linear-gradient(180deg, #E1251B 0%, #DC2016 100%); outline:none">
     <div ref="{{ cnHeroImgRef }}" aria-hidden="true" style="position:absolute; inset:0; transform-origin:70% 50%; will-change:transform">
-      <img src="assets/hero-ubicaciones.png?v=20261218" alt="" style="position:absolute; top:{{ ubImgTop }}; bottom:0; left:{{ ubImgLeft }}; right:{{ ubImgRight }}; width:{{ ubImgW }}; max-width:none; height:{{ ubImgH }}; object-fit:cover; object-position:{{ ubHeroPos }}; -webkit-mask-image:{{ ubImgMask }}; mask-image:{{ ubImgMask }}"></img>
+      <img src="assets/hero-ubicaciones.png?v=20261218b" alt="" style="position:absolute; top:{{ ubImgTop }}; bottom:0; left:{{ ubImgLeft }}; right:{{ ubImgRight }}; width:{{ ubImgW }}; max-width:none; height:{{ ubImgH }}; object-fit:cover; object-position:{{ ubHeroPos }}; -webkit-mask-image:{{ ubImgMask }}; mask-image:{{ ubImgMask }}"></img>
     </div>
     <div aria-hidden="true" style="position:absolute; inset:0; background:{{ ubHeroShade }}"></div>
     <div ref="{{ cnHeroTxtRef }}" style="position:relative; flex:1; min-width:0; display:flex; justify-content:center; padding:{{ ubHeroPad }}; color:#FFFFFF">
@@ -115,10 +115,10 @@ a:hover{color:#B81B10}
 
   <section id="tiendas" data-screen-label="Ubicaciones" aria-labelledby="ub-titulo" style="position:relative; overflow:clip; background:#F7F7F6; padding:clamp(28px, 3vw, 48px) 20px clamp(56px, 7vw, 112px)">
     <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none">
-      <img src="assets/deco-sol.svg?v=20261218" alt="" style="position:absolute; top:clamp(80px, 9vw, 140px); right:clamp(-110px, -6vw, -60px); width:clamp(170px, 15vw, 260px); height:auto; filter:brightness(0); opacity:.5"></img>
-      <img src="assets/deco-fav-izq.svg?v=20261218" alt="" style="position:absolute; top:clamp(150px, 16vw, 260px); left:clamp(-30px, 1vw, 24px); width:clamp(90px, 8vw, 140px); height:auto"></img>
-      <img src="assets/deco-ondas-oscuro.svg?v=20261218" alt="" style="position:absolute; left:-60px; bottom:-70px; width:clamp(220px, 20vw, 340px); height:auto; filter:brightness(0); opacity:.2"></img>
-      <img src="assets/deco-curva.svg?v=20261218" alt="" style="position:absolute; right:-20px; bottom:-10px; width:clamp(120px, 11vw, 180px); height:auto; transform:scaleY(-1); filter:brightness(0); opacity:.42"></img>
+      <img src="assets/deco-sol.svg?v=20261218b" alt="" style="position:absolute; top:clamp(80px, 9vw, 140px); right:clamp(-110px, -6vw, -60px); width:clamp(170px, 15vw, 260px); height:auto; filter:brightness(0); opacity:.5"></img>
+      <img src="assets/deco-fav-izq.svg?v=20261218b" alt="" style="position:absolute; top:clamp(150px, 16vw, 260px); left:clamp(-30px, 1vw, 24px); width:clamp(90px, 8vw, 140px); height:auto"></img>
+      <img src="assets/deco-ondas-oscuro.svg?v=20261218b" alt="" style="position:absolute; left:-60px; bottom:-70px; width:clamp(220px, 20vw, 340px); height:auto; filter:brightness(0); opacity:.2"></img>
+      <img src="assets/deco-curva.svg?v=20261218b" alt="" style="position:absolute; right:-20px; bottom:-10px; width:clamp(120px, 11vw, 180px); height:auto; transform:scaleY(-1); filter:brightness(0); opacity:.42"></img>
     </div>
     <div style="position:relative; max-width:clamp(1120px, 84vw, 1640px); margin:0 auto">
       <h2 id="ub-titulo" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap">Nuestras tiendas</h2>
@@ -194,7 +194,7 @@ a:hover{color:#B81B10}
     <div data-reveal="0" style="display:grid; grid-template-columns:{{ ftCols }}; gap:{{ ftGap }}">
       <div style="display:flex; flex-direction:column; gap:24px; grid-column:{{ ftBrandSpan }}">
         <a href="Home.dc.html" aria-label="Plaza Autoservicios, ir al inicio" style="display:inline-flex; align-self:flex-start; border-radius:8px" style-focus="outline:3px solid #FF9015; outline-offset:4px">
-          <img src="assets/logo-plaza.svg?v=20261218" alt="" width="114" height="43" style="display:block; height:56px; width:auto"></img>
+          <img src="assets/logo-plaza.svg?v=20261218b" alt="" width="114" height="43" style="display:block; height:56px; width:auto"></img>
         </a>
         <p style="margin:0; max-width:320px; font-size:18px; line-height:1.55; font-weight:300; color:#E4E2DF">Cerca de ti, cerca de tu familia. Siempre con lo que necesitas, <strong style="font-weight:600; color:#FFFFFF">siempre cerca.</strong></p>
       </div>
@@ -256,7 +256,7 @@ a:hover{color:#B81B10}
 
     <div aria-hidden="true" style="position:relative; margin:{{ ftArtMargin }}; display:flex; justify-content:center; pointer-events:none">
       <div style="position:relative; width:min(100%, 1240px)">
-        <img src="assets/footer-iglesia.png?v=20261218" alt="" style="display:block; width:100%; height:auto"></img>
+        <img src="assets/footer-iglesia.png?v=20261218b" alt="" style="display:block; width:100%; height:auto"></img>
         <div ref="{{ ftStarRef }}" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none"><sc-for list="{{ ftStars }}" as="s" hint-placeholder-count="0">
           <span style="position:absolute; left:{{ s.x }}; top:{{ s.y }}; width:{{ s.size }}; height:{{ s.size }}; margin:{{ s.m }}; opacity:0; animation:estrella {{ s.dur }} ease-in-out {{ s.delay }} infinite">
             <sc-if value="{{ s.sparkle }}" hint-placeholder-val="{{ false }}">
@@ -1070,9 +1070,9 @@ class Component extends DCLogic {
       trTextPad: wide ? 'clamp(40px, 4vw, 64px) 0' : '0 8px',
       trSunL: wide ? '52%' : '60%',
       trItems: [
-        ['assets/icono-g45.svg?v=20261218', 'Oportunidades de crecimiento', 'Desarrolla tu talento y crece con nosotros.'],
-        ['assets/icono-g46.svg?v=20261218', 'Buen ambiente de trabajo', 'Sé parte de un equipo cercano, dinámico y comprometido.'],
-        ['assets/icono-g47.svg?v=20261218', 'Oportunidades cerca de casa', 'Contamos con tiendas en distintas ciudades del Norte Chico para que puedas encontrar una oportunidad laboral cerca de ti.']
+        ['assets/icono-g45.svg?v=20261218b', 'Oportunidades de crecimiento', 'Desarrolla tu talento y crece con nosotros.'],
+        ['assets/icono-g46.svg?v=20261218b', 'Buen ambiente de trabajo', 'Sé parte de un equipo cercano, dinámico y comprometido.'],
+        ['assets/icono-g47.svg?v=20261218b', 'Oportunidades cerca de casa', 'Contamos con tiendas en distintas ciudades del Norte Chico para que puedas encontrar una oportunidad laboral cerca de ti.']
       ].map(([icon, t, d], k) => ({ icon, t, d, sep: k < 2 ? '1.5px dashed #D3D1CE' : '0' })),
       trCtaIn: () => this.setState({ trCta: true }),
       trCtaOut: () => this.setState({ trCta: false }),
@@ -1537,9 +1537,9 @@ class Component extends DCLogic {
       cpConnPos: xl ? 'top:52px; left:calc(50% + 68px); right:calc(-50% + 52px); height:1.5px' : 'left:37px; top:88px; bottom:-30px; width:1.5px',
       cpDotPos: xl ? 'top:47.5px; left:calc(100% + 11px)' : 'left:33px; top:calc(100% + 1px)',
       cpSteps: [
-        ['Revisa las vacantes', 'Elige el puesto y la provincia que mejor se adapte a ti. Sin experiencia requerida.', 'assets/icono-cp-1.svg?v=20261218'],
-        ['Completa el formulario', 'Llena tus datos, adjunta tu CV y cuéntanos cómo te enteraste de la vacante.', 'assets/icono-cp-2.svg?v=20261218'],
-        ['RRHH te contacta', 'Nuestro equipo revisará tu postulación y se comunicará contigo en menos de 48 horas.', 'assets/icono-cp-3.svg?v=20261218']
+        ['Revisa las vacantes', 'Elige el puesto y la provincia que mejor se adapte a ti. Sin experiencia requerida.', 'assets/icono-cp-1.svg?v=20261218b'],
+        ['Completa el formulario', 'Llena tus datos, adjunta tu CV y cuéntanos cómo te enteraste de la vacante.', 'assets/icono-cp-2.svg?v=20261218b'],
+        ['RRHH te contacta', 'Nuestro equipo revisará tu postulación y se comunicará contigo en menos de 48 horas.', 'assets/icono-cp-3.svg?v=20261218b']
       ].map(([t, d, icon], k) => ({ n: k + 1, t, d, icon, conn: k < 2, delay: k * 140 })),
       pfPad: xl ? 'clamp(40px, 4vw, 64px) clamp(32px, 4vw, 72px) clamp(40px, 4vw, 64px)' : '32px 20px',
       pfCols: xl ? 'minmax(0,1fr) minmax(0,1.05fr)' : 'minmax(0,1fr)',
@@ -1689,7 +1689,7 @@ class Component extends DCLogic {
   alInit() {
     this.paAuto();
     this.crAuto();
-    if (!this.state.ncMap) fetch('assets/mapa-norte-chico.json?v=20261218').then(r => r.json()).then(d => this.setState({ ncMap: d })).catch(() => {});
+    if (!this.state.ncMap) fetch('assets/mapa-norte-chico.json?v=20261218b').then(r => r.json()).then(d => this.setState({ ncMap: d })).catch(() => {});
   }
   alVals(w) {
     const s = this.state, xl = w >= 1024, md = w >= 640, I = this.alI;
@@ -1714,14 +1714,14 @@ class Component extends DCLogic {
     };
     this.paGo = goTab;
     const vm = [
-      ['Agilidad comercial', 'Procesos ágiles para codificación, implementación de campañas y desarrollo de oportunidades.', 'assets/al-g47.svg?v=20261218'],
-      ['Cobertura regional', 'Presencia estratégica en todo el Norte Chico, con más de 30 tiendas en 6 provincias.', 'assets/al-g44.svg?v=20261218'],
-      ['Visibilidad', 'Espacios diseñados para destacar tus productos y fortalecer su presencia en el punto de venta.', 'assets/al-g49.svg?v=20261218'],
-      ['Resultados en caja', 'Información de ventas por tienda y categoría para medir el impacto de tus campañas.', 'assets/al-g46.svg?v=20261218']
+      ['Agilidad comercial', 'Procesos ágiles para codificación, implementación de campañas y desarrollo de oportunidades.', 'assets/al-g47.svg?v=20261218b'],
+      ['Cobertura regional', 'Presencia estratégica en todo el Norte Chico, con más de 30 tiendas en 6 provincias.', 'assets/al-g44.svg?v=20261218b'],
+      ['Visibilidad', 'Espacios diseñados para destacar tus productos y fortalecer su presencia en el punto de venta.', 'assets/al-g49.svg?v=20261218b'],
+      ['Resultados en caja', 'Información de ventas por tienda y categoría para medir el impacto de tus campañas.', 'assets/al-g46.svg?v=20261218b']
     ], n = vm.length;
     const vW = xl ? 440 : Math.min(340, Math.round(w * 0.78));
     const vGo = k => this.setState({ vmI: ((k % n) + n) % n });
-    const cats = [['Abarrotes', 'assets/al-path132.svg?v=20261218'], ['Bebidas', 'assets/al-g33.svg?v=20261218'], ['Limpieza', 'assets/al-g37.svg?v=20261218'], ['Cuidado personal', 'assets/al-g38.svg?v=20261218'], ['Lácteos y huevos', 'assets/al-g34.svg?v=20261218']];
+    const cats = [['Abarrotes', 'assets/al-path132.svg?v=20261218b'], ['Bebidas', 'assets/al-g33.svg?v=20261218b'], ['Limpieza', 'assets/al-g37.svg?v=20261218b'], ['Cuidado personal', 'assets/al-g38.svg?v=20261218b'], ['Lácteos y huevos', 'assets/al-g34.svg?v=20261218b']];
     const ring = xl ? 104 : 88, itemW = xl ? 160 : 112, gapPx = xl ? 24 : 12;
     const trackW = Math.min(w - 40, xl ? Math.min(w * 0.84, 1640) : w) - (md ? 120 : 0);
     const perView = Math.max(1, Math.floor((trackW + gapPx) / (itemW + gapPx)));
@@ -1791,7 +1791,7 @@ class Component extends DCLogic {
       alBrands: ['LOGO ALICORP', 'LOGO INCA KOLA', 'LOGO GLORIA', 'LOGO SAN FERNANDO', 'LOGO LAY’S', 'LOGO ARIEL', 'LOGO BLANCA FLOR', 'LOGO NESQUIK', 'LOGO GATORADE'],
       paTabDir: md ? 'row' : 'column', paTabGap: md ? '10px' : '6px', paTabH: md ? '56px' : '72px', paTabSize: md ? '16px' : '13px',
       paKey: e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const k = (t + (e.key === 'ArrowRight' ? 1 : 2)) % 3; goTab(k); setTimeout(() => this.paAuto(), 60); const el = document.getElementById('pa-tab-' + k); el && el.focus(); } },
-      paTabs: fmts.map(([label], k) => ({ label, src: ['assets/al-g28.svg?v=20261218', 'assets/al-g30.svg?v=20261218', 'assets/al-g31.svg?v=20261218'][k], id: 'pa-tab-' + k, panel: 'pa-panel-' + k, sel: k === t ? 'true' : 'false', tab: k === t ? 0 : -1, go: () => { goTab(k); setTimeout(() => this.paAuto(), 60); }, color: k === t ? '#1C1A19' : '#8E8C89', wt: k === t ? 600 : 400, bar: k === t ? 'scaleX(1)' : 'scaleX(0)', trackO: k === t ? 1 : 0, n: k })),
+      paTabs: fmts.map(([label], k) => ({ label, src: ['assets/al-g28.svg?v=20261218b', 'assets/al-g30.svg?v=20261218b', 'assets/al-g31.svg?v=20261218b'][k], id: 'pa-tab-' + k, panel: 'pa-panel-' + k, sel: k === t ? 'true' : 'false', tab: k === t ? 0 : -1, go: () => { goTab(k); setTimeout(() => this.paAuto(), 60); }, color: k === t ? '#1C1A19' : '#8E8C89', wt: k === t ? 600 : 400, bar: k === t ? 'scaleX(1)' : 'scaleX(0)', trackO: k === t ? 1 : 0, n: k })),
       paHoldOn: () => { this.paHold = true; this.paBarAnim && this.paBarAnim.pause(); },
       paHoldOff: e => { if (e && e.currentTarget && e.relatedTarget && e.currentTarget.contains(e.relatedTarget)) return; this.paHold = false; if (this.paBarAnim && this.paBarAnim.playState === 'paused') this.paBarAnim.play(); else this.paAuto(); },
       paBoxRef: this.paBoxRef,
@@ -1834,9 +1834,9 @@ class Component extends DCLogic {
       crGap: xl ? 'clamp(32px, 4vw, 64px)' : '28px',
       crMapH: xl ? 'clamp(380px, 28vw, 460px)' : md ? '380px' : '320px',
       crLegend: [
-        ['t', 'Tiendas Plaza', 'Puntos de venta presentes en toda la región.', '#E1251B', 'assets/cr-g30.svg?v=20261218'],
-        ['d', 'Centro de Distribución', 'Almacén logístico que abastece y distribuye a nuestras tiendas.', '#1E8A47', 'assets/cr-g27.svg?v=20261218'],
-        ['a', 'Centro de Acopio', 'Recepción y consolidación de productos para el abastecimiento.', '#2B5FD9', 'assets/cr-g31.svg?v=20261218']
+        ['t', 'Tiendas Plaza', 'Puntos de venta presentes en toda la región.', '#E1251B', 'assets/cr-g30.svg?v=20261218b'],
+        ['d', 'Centro de Distribución', 'Almacén logístico que abastece y distribuye a nuestras tiendas.', '#1E8A47', 'assets/cr-g27.svg?v=20261218b'],
+        ['a', 'Centro de Acopio', 'Recepción y consolidación de productos para el abastecimiento.', '#2B5FD9', 'assets/cr-g31.svg?v=20261218b']
       ].map(([ty, t2, d, color, src]) => {
         const on = s.crF === ty, any = !!s.crF;
         return { t: t2, d, color, src, pressed: on ? 'true' : 'false',
@@ -2141,10 +2141,10 @@ class Component extends DCLogic {
       vcoGoForm: e => { e.preventDefault(); scrollTo('cotizacion'); setTimeout(() => { const i = document.getElementById('qf-empresa'); i && i.focus({ preventScroll: true }); }, 800); },
       qoCols: xl ? 'repeat(4, minmax(0,1fr))' : md ? 'repeat(2, minmax(0,1fr))' : 'minmax(0,1fr)',
       qoItems: [
-        ['Canastas corporativas', 'Canastas de productos seleccionados para regalo o beneficio de personal.', 'assets/vco-g41.svg?v=20261218'],
-        ['Pedidos mayoristas', 'Compras en volumen con precios especiales para empresas, comedores, HORECAS y organizaciones.', 'assets/vco-g39.svg?v=20261218'],
-        ['Tarjetas de consumo', 'Tarjetas físicas o vales de consumo canjeables en cualquier tienda Plaza del Norte Chico.', 'assets/vco-g42.svg?v=20261218'],
-        ['Abastecimiento periódico', 'Programas de reposición regular adaptados al ciclo de tu empresa. Entregamos directamente en tu local.', 'assets/vco-g43.svg?v=20261218']
+        ['Canastas corporativas', 'Canastas de productos seleccionados para regalo o beneficio de personal.', 'assets/vco-g41.svg?v=20261218b'],
+        ['Pedidos mayoristas', 'Compras en volumen con precios especiales para empresas, comedores, HORECAS y organizaciones.', 'assets/vco-g39.svg?v=20261218b'],
+        ['Tarjetas de consumo', 'Tarjetas físicas o vales de consumo canjeables en cualquier tienda Plaza del Norte Chico.', 'assets/vco-g42.svg?v=20261218b'],
+        ['Abastecimiento periódico', 'Programas de reposición regular adaptados al ciclo de tu empresa. Entregamos directamente en tu local.', 'assets/vco-g43.svg?v=20261218b']
       ].map(([t, d, src], k) => ({ t, d, src, delay: (k % 4) * 100 })),
       scCols: xl ? 'minmax(0,0.75fr) minmax(0,1.25fr)' : 'minmax(0,1fr)',
       scGap: xl ? 'clamp(40px, 5vw, 96px)' : '36px',

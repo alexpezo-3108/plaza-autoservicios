@@ -8,20 +8,20 @@
 <body>
 <x-dc>
 <helmet>
-<script src="assets/confetti.js?v=20261218"></script>
-<script src="assets/delivery.js?v=20261218"></script>
-<script src="assets/navbar.js?v=20261218"></script>
-<script src="assets/scroll-restore.js?v=20261218"></script>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261218">
+<script src="assets/confetti.js?v=20261218b"></script>
+<script src="assets/delivery.js?v=20261218b"></script>
+<script src="assets/navbar.js?v=20261218b"></script>
+<script src="assets/scroll-restore.js?v=20261218b"></script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261218b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Light'),local('MalmoSans-Light'),url('assets/fonts/MalmoSans-Light.woff2?v=20261218') format('woff2');font-weight:300;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans'),local('MalmoSans-Regular'),url('assets/fonts/MalmoSans-Regular.woff2?v=20261218') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Medium'),local('MalmoSans-Medium'),url('assets/fonts/MalmoSans-Medium.woff2?v=20261218') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans SemiBold'),local('MalmoSans-SemiBold'),url('assets/fonts/MalmoSans-SemiBold.woff2?v=20261218') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Bold'),local('MalmoSans-Bold'),url('assets/fonts/MalmoSans-Bold.woff2?v=20261218') format('woff2');font-weight:700 800;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Light'),local('MalmoSans-Light'),url('assets/fonts/MalmoSans-Light.woff2?v=20261218b') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans'),local('MalmoSans-Regular'),url('assets/fonts/MalmoSans-Regular.woff2?v=20261218b') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Medium'),local('MalmoSans-Medium'),url('assets/fonts/MalmoSans-Medium.woff2?v=20261218b') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans SemiBold'),local('MalmoSans-SemiBold'),url('assets/fonts/MalmoSans-SemiBold.woff2?v=20261218b') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Bold'),local('MalmoSans-Bold'),url('assets/fonts/MalmoSans-Bold.woff2?v=20261218b') format('woff2');font-weight:700 800;font-display:swap}
 *{box-sizing:border-box}
 input::placeholder,textarea::placeholder{color:#A3A09C;font-weight:300;opacity:1}
 :focus:not(:focus-visible){outline:none!important}
@@ -44,7 +44,7 @@ a:hover{color:#B81B10}
       <a href="Home.dc.html" aria-label="Plaza Autoservicios, ir al inicio" onMouseEnter="{{ logoIn }}" onMouseLeave="{{ logoOut }}" onFocus="{{ logoIn }}" onBlur="{{ logoOut }}" style="position:relative; flex:none; align-self:stretch; width:176px; display:flex; align-items:center; padding-left:16px; text-decoration:none; color:#fff" style-focus="outline:3px solid #FFC23D; outline-offset:-3px">
         <span aria-hidden="true" style="position:absolute; top:-1px; bottom:-1px; left:-1px; right:-14px; background:{{ logoStripeO }}; clip-path:{{ logoClipO }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1), background .4s ease"></span>
         <span aria-hidden="true" style="position:absolute; top:-1px; bottom:-1px; left:-1px; right:-14px; background:{{ logoStripe }}; clip-path:{{ logoClipR }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1) .04s, background .4s ease"></span>
-        <span style="position:relative; display:block; margin-top:-5px"><img src="assets/logo-plaza.svg?v=20261218" alt="" width="114" height="43" style="display:block; height:32px; width:auto; opacity:{{ logoWO }}; transition:opacity .4s ease"><img src="assets/logo-plaza-rojo.svg?v=20261218" alt="" width="114" height="43" style="position:absolute; inset:0; display:block; height:32px; width:auto; opacity:{{ logoRO }}; transition:opacity .4s ease"></span>
+        <span style="position:relative; display:block; margin-top:-5px"><img src="assets/logo-plaza.svg?v=20261218b" alt="" width="114" height="43" style="display:block; height:32px; width:auto; opacity:{{ logoWO }}; transition:opacity .4s ease"><img src="assets/logo-plaza-rojo.svg?v=20261218b" alt="" width="114" height="43" style="position:absolute; inset:0; display:block; height:32px; width:auto; opacity:{{ logoRO }}; transition:opacity .4s ease"></span>
       </a>
 
       <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
@@ -110,8 +110,8 @@ a:hover{color:#B81B10}
 
   <section data-screen-label="Cómo postular" aria-labelledby="cp-titulo" style="position:relative; overflow:hidden; background:#F7F7F6; padding:clamp(64px, 8vw, 120px) 20px clamp(64px, 8vw, 112px)">
     <div ref="{{ favDecoRef }}" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none">
-      <img src="assets/deco-fav-izq.svg?v=20261218" alt="" data-side="-1" style="position:absolute; top:{{ fdTop }}; left:{{ fdIzqL }}; width:{{ fdIzqW }}; height:auto; will-change:translate"></img>
-      <img src="assets/deco-fav-der.svg?v=20261218" alt="" data-side="1" style="position:absolute; top:{{ fdDerTop }}; right:{{ fdDerR }}; width:{{ fdDerW }}; height:auto; will-change:translate"></img>
+      <img src="assets/deco-fav-izq.svg?v=20261218b" alt="" data-side="-1" style="position:absolute; top:{{ fdTop }}; left:{{ fdIzqL }}; width:{{ fdIzqW }}; height:auto; will-change:translate"></img>
+      <img src="assets/deco-fav-der.svg?v=20261218b" alt="" data-side="1" style="position:absolute; top:{{ fdDerTop }}; right:{{ fdDerR }}; width:{{ fdDerW }}; height:auto; will-change:translate"></img>
     </div>
     <div style="position:relative; max-width:clamp(1120px, 84vw, 1640px); margin:0 auto">
       <div data-reveal="0" style="display:flex; flex-direction:column; align-items:center; text-align:center">
@@ -145,8 +145,8 @@ a:hover{color:#B81B10}
   <section data-screen-label="Según tu perfil" aria-labelledby="pf-titulo" style="background:#F7F7F6; padding:clamp(24px, 3vw, 48px) 12px {{ pfBottom }}">
     <div data-reveal="0" style="position:relative; max-width:clamp(1120px, 84vw, 1640px); margin:0 auto; background:#FFFFFF; border-radius:20px; padding:{{ pfPad }}; display:grid; grid-template-columns:{{ pfCols }}; gap:{{ pfGap }}; align-items:start">
       <div aria-hidden="true" style="position:absolute; inset:0; overflow:hidden; border-radius:20px; pointer-events:none">
-        <img src="assets/deco-sol.svg?v=20261218" alt="" style="position:absolute; left:{{ pfSunL }}; top:{{ pfSunT }}; width:clamp(120px, 11vw, 180px); height:auto; filter:brightness(0); opacity:.5"></img>
-        <img src="assets/deco-nv-212.svg?v=20261218" alt="" style="position:absolute; left:0; bottom:0; width:clamp(130px, 12vw, 190px); height:auto; transform:scaleX(-1); opacity:.7"></img>
+        <img src="assets/deco-sol.svg?v=20261218b" alt="" style="position:absolute; left:{{ pfSunL }}; top:{{ pfSunT }}; width:clamp(120px, 11vw, 180px); height:auto; filter:brightness(0); opacity:.5"></img>
+        <img src="assets/deco-nv-212.svg?v=20261218b" alt="" style="position:absolute; left:0; bottom:0; width:clamp(130px, 12vw, 190px); height:auto; transform:scaleX(-1); opacity:.7"></img>
       </div>
       <div style="position:relative">
         <h2 id="pf-titulo" style="margin:0; text-transform:uppercase; line-height:1.04">
@@ -175,8 +175,8 @@ a:hover{color:#B81B10}
 
   <section id="empleos" data-screen-label="Empleos destacados" aria-labelledby="em-titulo" style="background:#F7F7F6; padding:0 12px clamp(72px, 9vw, 136px)">
     <div data-reveal="0" style="position:relative; isolation:isolate; overflow:hidden; max-width:clamp(1120px, 84vw, 1640px); margin:0 auto; background:#FFFFFF; border-radius:20px; padding:{{ emPad }}">
-      <img src="assets/deco-curva.svg?v=20261218" alt="" aria-hidden="true" style="position:absolute; z-index:-1; right:0; top:0; width:clamp(110px, 10vw, 170px); height:auto; filter:brightness(0); opacity:.42; pointer-events:none"></img>
-      <img src="assets/deco-ondas-oscuro.svg?v=20261218" alt="" aria-hidden="true" style="position:absolute; z-index:-1; left:0; bottom:0; width:clamp(170px, 16vw, 260px); height:auto; filter:brightness(0); opacity:.22; pointer-events:none"></img>
+      <img src="assets/deco-curva.svg?v=20261218b" alt="" aria-hidden="true" style="position:absolute; z-index:-1; right:0; top:0; width:clamp(110px, 10vw, 170px); height:auto; filter:brightness(0); opacity:.42; pointer-events:none"></img>
+      <img src="assets/deco-ondas-oscuro.svg?v=20261218b" alt="" aria-hidden="true" style="position:absolute; z-index:-1; left:0; bottom:0; width:clamp(170px, 16vw, 260px); height:auto; filter:brightness(0); opacity:.22; pointer-events:none"></img>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px">
         <h2 id="em-titulo" style="margin:0; font-size:clamp(22px, 2.4vw, 26px); font-weight:600; color:#1C1A19">{{ emTitle }}</h2>
         <sc-if value="{{ emFiltered }}" hint-placeholder-val="{{ false }}">
@@ -199,7 +199,7 @@ a:hover{color:#B81B10}
                   <li style="display:flex; align-items:center; gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M16 14.5h2"></path></svg><span><span style="position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0">Sueldo: </span>{{ j.pay }}</span></li>
                   <li style="display:flex; align-items:center; gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><span><span style="position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0">Ubicación: </span>{{ j.loc }}</span></li>
                 </ul>
-                <button type="button" onClick="{{ j.apply }}" aria-label="{{ j.aria }}" style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border:0; border-radius:16px; background:#E1251B; color:#FFFFFF; font-family:inherit; font-size:15px; font-weight:500; text-decoration:none; cursor:pointer; transition:background .2s" style-hover="background:#C21D11; color:#FFFFFF" style-focus="outline:3px solid #FF9015; outline-offset:3px">Postular</button>
+                <button type="button" onClick="{{ j.apply }}" aria-haspopup="dialog" aria-label="{{ j.aria }}" style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border:0; border-radius:16px; background:#E1251B; color:#FFFFFF; font-family:inherit; font-size:15px; font-weight:500; text-decoration:none; cursor:pointer; transition:background .2s" style-hover="background:#C21D11; color:#FFFFFF" style-focus="outline:3px solid #FF9015; outline-offset:3px">Postular</button>
               </div>
             </article>
           </li>
@@ -302,7 +302,7 @@ a:hover{color:#B81B10}
               <sc-if value="{{ fmNoFile }}" hint-placeholder-val="{{ true }}">
                 <label for="fm-cv" onMouseEnter="{{ fmDzIn }}" onMouseLeave="{{ fmDzOut }}" onDragOver="{{ fmDragOver }}" onDragLeave="{{ fmDragLeave }}" onDrop="{{ fmDrop }}" style="position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:168px; padding:28px 20px; border:1.5px dashed {{ fmDropBorder }}; border-radius:12px; background:{{ fmDropBg }}; text-align:center; cursor:pointer; transition:background .2s, border-color .2s" style-hover="border-color:#E1251B">
                   <span aria-hidden="true" style="width:48px; height:48px; border-radius:50%; background:#1C1A19; display:flex; align-items:center; justify-content:center; overflow:hidden">
-                    <img data-dz-icon="1" src="assets/icono-subir.svg?v=20261218" alt="" style="display:block; width:18px; height:18px"></img>
+                    <img data-dz-icon="1" src="assets/icono-subir.svg?v=20261218b" alt="" style="display:block; width:18px; height:18px"></img>
                   </span>
                   <span style="font-size:15px; font-weight:300; color:#1C1A19">Arrastra un archivo aquí o <strong style="font-weight:600; color:#E1251B; text-decoration:underline">haz clic aquí para subir</strong></span>
                   <span style="font-size:13px; font-weight:400; color:#5A5754">PDF o DOC · Máximo 5 MB</span>
@@ -369,7 +369,7 @@ a:hover{color:#B81B10}
     <div data-reveal="0" style="display:grid; grid-template-columns:{{ ftCols }}; gap:{{ ftGap }}">
       <div style="display:flex; flex-direction:column; gap:24px; grid-column:{{ ftBrandSpan }}">
         <a href="Home.dc.html" aria-label="Plaza Autoservicios, ir al inicio" style="display:inline-flex; align-self:flex-start; border-radius:8px" style-focus="outline:3px solid #FF9015; outline-offset:4px">
-          <img src="assets/logo-plaza.svg?v=20261218" alt="" width="114" height="43" style="display:block; height:56px; width:auto"></img>
+          <img src="assets/logo-plaza.svg?v=20261218b" alt="" width="114" height="43" style="display:block; height:56px; width:auto"></img>
         </a>
         <p style="margin:0; max-width:320px; font-size:18px; line-height:1.55; font-weight:300; color:#E4E2DF">Cerca de ti, cerca de tu familia. Siempre con lo que necesitas, <strong style="font-weight:600; color:#FFFFFF">siempre cerca.</strong></p>
       </div>
@@ -431,7 +431,7 @@ a:hover{color:#B81B10}
 
     <div aria-hidden="true" style="position:relative; margin:{{ ftArtMargin }}; display:flex; justify-content:center; pointer-events:none">
       <div style="position:relative; width:min(100%, 1240px)">
-        <img src="assets/footer-iglesia.png?v=20261218" alt="" style="display:block; width:100%; height:auto"></img>
+        <img src="assets/footer-iglesia.png?v=20261218b" alt="" style="display:block; width:100%; height:auto"></img>
         <div ref="{{ ftStarRef }}" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none"><sc-for list="{{ ftStars }}" as="s" hint-placeholder-count="0">
           <span style="position:absolute; left:{{ s.x }}; top:{{ s.y }}; width:{{ s.size }}; height:{{ s.size }}; margin:{{ s.m }}; opacity:0; animation:estrella {{ s.dur }} ease-in-out {{ s.delay }} infinite">
             <sc-if value="{{ s.sparkle }}" hint-placeholder-val="{{ false }}">
@@ -1368,9 +1368,9 @@ class Component extends DCLogic {
       trTextPad: wide ? 'clamp(40px, 4vw, 64px) 0' : '0 8px',
       trSunL: wide ? '52%' : '60%',
       trItems: [
-        ['assets/icono-g45.svg?v=20261218', 'Oportunidades de crecimiento', 'Desarrolla tu talento y crece con nosotros.'],
-        ['assets/icono-g46.svg?v=20261218', 'Buen ambiente de trabajo', 'Sé parte de un equipo cercano, dinámico y comprometido.'],
-        ['assets/icono-g47.svg?v=20261218', 'Oportunidades cerca de casa', 'Contamos con tiendas en distintas ciudades del Norte Chico para que puedas encontrar una oportunidad laboral cerca de ti.']
+        ['assets/icono-g45.svg?v=20261218b', 'Oportunidades de crecimiento', 'Desarrolla tu talento y crece con nosotros.'],
+        ['assets/icono-g46.svg?v=20261218b', 'Buen ambiente de trabajo', 'Sé parte de un equipo cercano, dinámico y comprometido.'],
+        ['assets/icono-g47.svg?v=20261218b', 'Oportunidades cerca de casa', 'Contamos con tiendas en distintas ciudades del Norte Chico para que puedas encontrar una oportunidad laboral cerca de ti.']
       ].map(([icon, t, d], k) => ({ icon, t, d, sep: k < 2 ? '1.5px dashed #D3D1CE' : '0' })),
       trCtaIn: () => this.setState({ trCta: true }),
       trCtaOut: () => this.setState({ trCta: false }),
@@ -1844,9 +1844,9 @@ class Component extends DCLogic {
       cpConnPos: xl ? 'top:52px; left:calc(50% + 68px); right:calc(-50% + 52px); height:1.5px' : 'left:37px; top:88px; bottom:-30px; width:1.5px',
       cpDotPos: xl ? 'top:47.5px; left:calc(100% + 11px)' : 'left:33px; top:calc(100% + 1px)',
       cpSteps: [
-        ['Revisa las vacantes', 'Elige el puesto y la provincia que mejor se adapte a ti. Sin experiencia requerida.', 'assets/icono-cp-1.svg?v=20261218'],
-        ['Completa el formulario', 'Llena tus datos, adjunta tu CV y cuéntanos cómo te enteraste de la vacante.', 'assets/icono-cp-2.svg?v=20261218'],
-        ['RRHH te contacta', 'Nuestro equipo revisará tu postulación y se comunicará contigo en menos de 48 horas.', 'assets/icono-cp-3.svg?v=20261218']
+        ['Revisa las vacantes', 'Elige el puesto y la provincia que mejor se adapte a ti. Sin experiencia requerida.', 'assets/icono-cp-1.svg?v=20261218b'],
+        ['Completa el formulario', 'Llena tus datos, adjunta tu CV y cuéntanos cómo te enteraste de la vacante.', 'assets/icono-cp-2.svg?v=20261218b'],
+        ['RRHH te contacta', 'Nuestro equipo revisará tu postulación y se comunicará contigo en menos de 48 horas.', 'assets/icono-cp-3.svg?v=20261218b']
       ].map(([t, d, icon], k) => ({ n: k + 1, t, d, icon, conn: k < 2, delay: k * 140, iF: this.state.cpHov === k ? 'brightness(0) invert(1)' : 'none', enter: () => this.setState({ cpHov: k }), leave: () => this.setState({ cpHov: null }) })),
       pfPad: xl ? 'clamp(40px, 4vw, 64px) clamp(32px, 4vw, 72px) clamp(40px, 4vw, 64px)' : '32px 20px',
       pfCols: xl ? 'minmax(0,1fr) minmax(0,1.05fr)' : 'minmax(0,1fr)',

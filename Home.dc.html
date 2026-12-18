@@ -8,19 +8,19 @@
 <body>
 <x-dc>
 <helmet>
-<script src="assets/confetti.js?v=20261218"></script>
-<script src="assets/delivery.js?v=20261218"></script>
-<script src="assets/navbar.js?v=20261218"></script>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261218">
+<script src="assets/confetti.js?v=20261218b"></script>
+<script src="assets/delivery.js?v=20261218b"></script>
+<script src="assets/navbar.js?v=20261218b"></script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261218b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Light'),local('MalmoSans-Light'),url('assets/fonts/MalmoSans-Light.woff2?v=20261218') format('woff2');font-weight:300;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans'),local('MalmoSans-Regular'),url('assets/fonts/MalmoSans-Regular.woff2?v=20261218') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Medium'),local('MalmoSans-Medium'),url('assets/fonts/MalmoSans-Medium.woff2?v=20261218') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans SemiBold'),local('MalmoSans-SemiBold'),url('assets/fonts/MalmoSans-SemiBold.woff2?v=20261218') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Bold'),local('MalmoSans-Bold'),url('assets/fonts/MalmoSans-Bold.woff2?v=20261218') format('woff2');font-weight:700 800;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Light'),local('MalmoSans-Light'),url('assets/fonts/MalmoSans-Light.woff2?v=20261218b') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans'),local('MalmoSans-Regular'),url('assets/fonts/MalmoSans-Regular.woff2?v=20261218b') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Medium'),local('MalmoSans-Medium'),url('assets/fonts/MalmoSans-Medium.woff2?v=20261218b') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans SemiBold'),local('MalmoSans-SemiBold'),url('assets/fonts/MalmoSans-SemiBold.woff2?v=20261218b') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Bold'),local('MalmoSans-Bold'),url('assets/fonts/MalmoSans-Bold.woff2?v=20261218b') format('woff2');font-weight:700 800;font-display:swap}
 *{box-sizing:border-box}
 input::placeholder,textarea::placeholder{color:#A3A09C;font-weight:300;opacity:1}
 :focus:not(:focus-visible){outline:none!important}
@@ -43,7 +43,7 @@ a:hover{color:#B81B10}
       <a href="#inicio" onClick="{{ goTop }}" aria-label="Plaza Autoservicios, ir al inicio" onMouseEnter="{{ logoIn }}" onMouseLeave="{{ logoOut }}" onFocus="{{ logoIn }}" onBlur="{{ logoOut }}" style="position:relative; flex:none; align-self:stretch; width:176px; display:flex; align-items:center; padding-left:16px; text-decoration:none; color:#fff" style-focus="outline:3px solid #FFC23D; outline-offset:-3px">
         <span aria-hidden="true" style="position:absolute; top:-1px; bottom:-1px; left:-1px; right:-14px; background:{{ logoStripeO }}; clip-path:{{ logoClipO }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1), background .4s ease"></span>
         <span aria-hidden="true" style="position:absolute; top:-1px; bottom:-1px; left:-1px; right:-14px; background:{{ logoStripe }}; clip-path:{{ logoClipR }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1) .04s, background .4s ease"></span>
-        <span style="position:relative; display:block; margin-top:-5px"><img src="assets/logo-plaza.svg?v=20261218" alt="" width="114" height="43" style="display:block; height:32px; width:auto; opacity:{{ logoWO }}; transition:opacity .4s ease"><img src="assets/logo-plaza-rojo.svg?v=20261218" alt="" width="114" height="43" style="position:absolute; inset:0; display:block; height:32px; width:auto; opacity:{{ logoRO }}; transition:opacity .4s ease"></span>
+        <span style="position:relative; display:block; margin-top:-5px"><img src="assets/logo-plaza.svg?v=20261218b" alt="" width="114" height="43" style="display:block; height:32px; width:auto; opacity:{{ logoWO }}; transition:opacity .4s ease"><img src="assets/logo-plaza-rojo.svg?v=20261218b" alt="" width="114" height="43" style="position:absolute; inset:0; display:block; height:32px; width:auto; opacity:{{ logoRO }}; transition:opacity .4s ease"></span>
       </a>
 
       <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
@@ -154,7 +154,7 @@ a:hover{color:#B81B10}
   </section>
 
   <section data-screen-label="Cifras" aria-label="Plaza en cifras" ref="{{ statsRef }}" style="position:relative; flex:none; background:#D01E12; overflow:hidden; padding:{{ statsOuter }}">
-    <div aria-hidden="true" style="position:absolute; inset:0; background-image:url('assets/patron-metricas.svg?v=20261218'); background-size:cover; background-position:center; opacity:.6; pointer-events:none"></div>
+    <div aria-hidden="true" style="position:absolute; inset:0; background-image:url('assets/patron-metricas.svg?v=20261218b'); background-size:cover; background-position:center; opacity:.6; pointer-events:none"></div>
     <sc-if value="{{ statsWide }}" hint-placeholder-val="{{ false }}">
     <dl style="position:relative; margin:0 auto; max-width:clamp(1120px, 84vw, 1640px); display:grid; grid-template-columns:{{ statsCols }}; padding:{{ statsPad }}">
       <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
@@ -193,8 +193,8 @@ a:hover{color:#B81B10}
 
   <section id="favoritos" data-screen-label="Favoritos" aria-roledescription="carrusel" aria-labelledby="fav-titulo" onKeyDown="{{ favKey }}" style="position:relative; overflow:hidden; background:#F7F7F6; padding:clamp(56px, 8vw, 88px) 0 clamp(56px, 7vw, 80px)">
     <div ref="{{ favDecoRef }}" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none">
-      <img src="assets/deco-fav-izq.svg?v=20261218" alt="" data-side="-1" style="position:absolute; top:{{ fdTop }}; left:{{ fdIzqL }}; width:{{ fdIzqW }}; height:auto; will-change:translate"></img>
-      <img src="assets/deco-fav-der.svg?v=20261218" alt="" data-side="1" style="position:absolute; top:{{ fdDerTop }}; right:{{ fdDerR }}; width:{{ fdDerW }}; height:auto; will-change:translate"></img>
+      <img src="assets/deco-fav-izq.svg?v=20261218b" alt="" data-side="-1" style="position:absolute; top:{{ fdTop }}; left:{{ fdIzqL }}; width:{{ fdIzqW }}; height:auto; will-change:translate"></img>
+      <img src="assets/deco-fav-der.svg?v=20261218b" alt="" data-side="1" style="position:absolute; top:{{ fdDerTop }}; right:{{ fdDerR }}; width:{{ fdDerW }}; height:auto; will-change:translate"></img>
     </div>
     <div data-reveal="0" style="position:relative; max-width:clamp(1120px, 84vw, 1640px); margin:0 auto; padding:0 20px; display:flex; flex-direction:column; align-items:center; text-align:center">
       <h2 id="fav-titulo" style="margin:0; text-transform:uppercase; line-height:1.05">
@@ -248,8 +248,8 @@ a:hover{color:#B81B10}
     <div style="max-width:clamp(1120px, 84vw, 1640px); margin:0 auto; border-radius:20px; overflow:hidden; box-shadow:0 24px 60px -30px rgba(28,26,25,.45)">
 
       <div style="position:relative; background:#D01E12; color:#FFFFFF; padding:{{ encPad }}">
-        <img src="assets/deco-gaviotas.svg?v=20261218" alt="" aria-hidden="true" style="position:absolute; top:{{ encGavTop }}; right:{{ encGavRight }}; width:{{ encGavW }}; height:auto; pointer-events:none"></img>
-        <img src="assets/deco-ondas-rojo.svg?v=20261218" alt="" aria-hidden="true" style="position:absolute; left:-16px; bottom:-26px; width:clamp(200px, 24vw, 360px); height:auto; pointer-events:none"></img>
+        <img src="assets/deco-gaviotas.svg?v=20261218b" alt="" aria-hidden="true" style="position:absolute; top:{{ encGavTop }}; right:{{ encGavRight }}; width:{{ encGavW }}; height:auto; pointer-events:none"></img>
+        <img src="assets/deco-ondas-rojo.svg?v=20261218b" alt="" aria-hidden="true" style="position:absolute; left:-16px; bottom:-26px; width:clamp(200px, 24vw, 360px); height:auto; pointer-events:none"></img>
         <div data-reveal="0" style="position:relative; display:grid; grid-template-columns:{{ encCols }}; gap:{{ encGap }}; align-items:center; max-width:1460px; margin:0 auto">
           <div style="text-align:{{ encAlign }}">
             <h2 id="enc-titulo" style="margin:0; text-transform:uppercase; line-height:1.02">
@@ -309,9 +309,9 @@ a:hover{color:#B81B10}
 
       <div data-screen-label="Instagram" style="position:relative; background:#1F1D1C; color:#FFFFFF; padding:{{ igPad }}">
         <div aria-hidden="true" style="position:absolute; inset:0; overflow:hidden; pointer-events:none">
-          <img src="assets/deco-sol.svg?v=20261218" alt="" style="position:absolute; top:clamp(-40px, -2vw, -16px); left:{{ igSunL }}; width:clamp(180px, 18vw, 300px); height:auto"></img>
-          <img src="assets/deco-ondas-oscuro.svg?v=20261218" alt="" style="position:absolute; left:-30px; bottom:-30px; width:clamp(260px, 30vw, 460px); height:auto"></img>
-          <img src="assets/deco-curva.svg?v=20261218" alt="" style="position:absolute; right:-20px; bottom:-10px; width:clamp(140px, 14vw, 220px); height:auto; transform:scaleY(-1)"></img>
+          <img src="assets/deco-sol.svg?v=20261218b" alt="" style="position:absolute; top:clamp(-40px, -2vw, -16px); left:{{ igSunL }}; width:clamp(180px, 18vw, 300px); height:auto"></img>
+          <img src="assets/deco-ondas-oscuro.svg?v=20261218b" alt="" style="position:absolute; left:-30px; bottom:-30px; width:clamp(260px, 30vw, 460px); height:auto"></img>
+          <img src="assets/deco-curva.svg?v=20261218b" alt="" style="position:absolute; right:-20px; bottom:-10px; width:clamp(140px, 14vw, 220px); height:auto; transform:scaleY(-1)"></img>
         </div>
         <div data-reveal="0" style="position:relative; display:grid; grid-template-columns:{{ igCols }}; grid-template-areas:{{ igAreas }}; gap:{{ igGap }}; align-items:center; max-width:1460px; margin:0 auto">
 
@@ -348,7 +348,7 @@ a:hover{color:#B81B10}
           <div style="grid-area:perfil; align-self:start; background:#FFFFFF; color:#1C1A19; border-radius:16px; padding:20px; box-shadow:0 20px 40px -20px rgba(0,0,0,.6)">
             <div style="display:flex; align-items:center; gap:16px">
               <span aria-hidden="true" style="flex:none; width:72px; height:72px; border-radius:50%; background:#E1251B; display:flex; align-items:center; justify-content:center; overflow:hidden">
-                <img src="assets/logo-plaza.svg?v=20261218" alt="" width="54" height="20" style="display:block; width:54px; height:auto"></img>
+                <img src="assets/logo-plaza.svg?v=20261218b" alt="" width="54" height="20" style="display:block; width:54px; height:auto"></img>
               </span>
               <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:3px">
                 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px">
@@ -375,9 +375,9 @@ a:hover{color:#B81B10}
   </section>
 
   <section id="conocenos" data-screen-label="Hecho en el Norte Chico" aria-labelledby="nc-titulo" style="position:relative; overflow:hidden; background:#F7F7F6; padding:clamp(64px, 8vw, 120px) 0 clamp(140px, 15vw, 240px)">
-    <img src="assets/bg-norte-chico.png?v=20261218" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; mix-blend-mode:multiply; pointer-events:none"></img>
+    <img src="assets/bg-norte-chico.png?v=20261218b" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; mix-blend-mode:multiply; pointer-events:none"></img>
     <div data-reveal="0" style="position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 20px">
-      <img src="assets/icono-norte-chico.png?v=20261218" alt="" aria-hidden="true" width="72" height="72" style="display:block; width:72px; height:72px"></img>
+      <img src="assets/icono-norte-chico.png?v=20261218b" alt="" aria-hidden="true" width="72" height="72" style="display:block; width:72px; height:72px"></img>
       <h2 id="nc-titulo" style="margin:16px 0 0; text-transform:uppercase; line-height:1.04">
         <span style="display:block; font-size:clamp(28px, 3.6vw, 42px); font-weight:300; color:#1C1A19; letter-spacing:-0.01em">Hecho en el</span>
         <span style="display:block; font-size:clamp(36px, 4.8vw, 56px); font-weight:800; color:#E1251B; letter-spacing:-0.015em">Norte Chico</span>
@@ -426,9 +426,9 @@ a:hover{color:#B81B10}
   <section id="trabaja" data-screen-label="Trabaja con nosotros" aria-labelledby="tr-titulo" style="background:#F7F7F6; padding:clamp(48px, 7vw, 96px) 12px">
     <div data-reveal="0" style="position:relative; max-width:clamp(1120px, 84vw, 1640px); margin:0 auto; background:#EEEDEB; border-radius:24px; overflow:hidden; padding:{{ trPad }}; display:grid; grid-template-columns:{{ trCols }}; gap:{{ trGap }}; align-items:center">
       <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none">
-        <img src="assets/deco-sol.svg?v=20261218" alt="" style="position:absolute; top:-60px; left:{{ trSunL }}; width:clamp(150px, 13vw, 220px); height:auto; filter:brightness(0); opacity:.07"></img>
-        <img src="assets/deco-curva.svg?v=20261218" alt="" style="position:absolute; top:-10px; right:-20px; width:clamp(110px, 10vw, 170px); height:auto; filter:brightness(0); opacity:.07"></img>
-        <img src="assets/deco-ondas-oscuro.svg?v=20261218" alt="" style="position:absolute; right:-60px; bottom:-70px; width:clamp(200px, 18vw, 300px); height:auto; filter:brightness(0); opacity:.06"></img>
+        <img src="assets/deco-sol.svg?v=20261218b" alt="" style="position:absolute; top:-60px; left:{{ trSunL }}; width:clamp(150px, 13vw, 220px); height:auto; filter:brightness(0); opacity:.07"></img>
+        <img src="assets/deco-curva.svg?v=20261218b" alt="" style="position:absolute; top:-10px; right:-20px; width:clamp(110px, 10vw, 170px); height:auto; filter:brightness(0); opacity:.07"></img>
+        <img src="assets/deco-ondas-oscuro.svg?v=20261218b" alt="" style="position:absolute; right:-60px; bottom:-70px; width:clamp(200px, 18vw, 300px); height:auto; filter:brightness(0); opacity:.06"></img>
       </div>
 
       <div aria-hidden="true" style="position:relative; align-self:stretch; aspect-ratio:{{ trImgRatio }}; min-height:{{ trImgMinH }}; border-radius:16px; overflow:hidden; background:#BDBCB9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#E2E1DE">
@@ -499,7 +499,7 @@ a:hover{color:#B81B10}
     <div data-reveal="0" style="display:grid; grid-template-columns:{{ ftCols }}; gap:{{ ftGap }}">
       <div style="display:flex; flex-direction:column; gap:24px; grid-column:{{ ftBrandSpan }}">
         <a href="#inicio" onClick="{{ goTop }}" aria-label="Plaza Autoservicios, ir al inicio" style="display:inline-flex; align-self:flex-start; border-radius:8px" style-focus="outline:3px solid #FF9015; outline-offset:4px">
-          <img src="assets/logo-plaza.svg?v=20261218" alt="" width="114" height="43" style="display:block; height:56px; width:auto"></img>
+          <img src="assets/logo-plaza.svg?v=20261218b" alt="" width="114" height="43" style="display:block; height:56px; width:auto"></img>
         </a>
         <p style="margin:0; max-width:320px; font-size:18px; line-height:1.55; font-weight:300; color:#E4E2DF">Cerca de ti, cerca de tu familia. Siempre con lo que necesitas, <strong style="font-weight:600; color:#FFFFFF">siempre cerca.</strong></p>
       </div>
@@ -561,7 +561,7 @@ a:hover{color:#B81B10}
 
     <div aria-hidden="true" style="position:relative; margin:{{ ftArtMargin }}; display:flex; justify-content:center; pointer-events:none">
       <div style="position:relative; width:min(100%, 1240px)">
-        <img src="assets/footer-iglesia.png?v=20261218" alt="" style="display:block; width:100%; height:auto"></img>
+        <img src="assets/footer-iglesia.png?v=20261218b" alt="" style="display:block; width:100%; height:auto"></img>
         <div ref="{{ ftStarRef }}" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none"><sc-for list="{{ ftStars }}" as="s" hint-placeholder-count="0">
           <span style="position:absolute; left:{{ s.x }}; top:{{ s.y }}; width:{{ s.size }}; height:{{ s.size }}; margin:{{ s.m }}; opacity:0; animation:estrella {{ s.dur }} ease-in-out {{ s.delay }} infinite">
             <sc-if value="{{ s.sparkle }}" hint-placeholder-val="{{ false }}">
@@ -1184,9 +1184,9 @@ class Component extends DCLogic {
       trTextPad: wide ? 'clamp(40px, 4vw, 64px) 0' : '0 8px',
       trSunL: wide ? '52%' : '60%',
       trItems: [
-        ['assets/icono-g45.svg?v=20261218', 'Oportunidades de crecimiento', 'Desarrolla tu talento y crece con nosotros.'],
-        ['assets/icono-g46.svg?v=20261218', 'Buen ambiente de trabajo', 'Sé parte de un equipo cercano, dinámico y comprometido.'],
-        ['assets/icono-g47.svg?v=20261218', 'Oportunidades cerca de casa', 'Contamos con tiendas en distintas ciudades del Norte Chico para que puedas encontrar una oportunidad laboral cerca de ti.']
+        ['assets/icono-g45.svg?v=20261218b', 'Oportunidades de crecimiento', 'Desarrolla tu talento y crece con nosotros.'],
+        ['assets/icono-g46.svg?v=20261218b', 'Buen ambiente de trabajo', 'Sé parte de un equipo cercano, dinámico y comprometido.'],
+        ['assets/icono-g47.svg?v=20261218b', 'Oportunidades cerca de casa', 'Contamos con tiendas en distintas ciudades del Norte Chico para que puedas encontrar una oportunidad laboral cerca de ti.']
       ].map(([icon, t, d], k) => ({ icon, t, d, sep: k < 2 ? '1.5px dashed #D3D1CE' : '0' })),
       trCtaIn: () => this.setState({ trCta: true }),
       trCtaOut: () => this.setState({ trCta: false }),

@@ -123,7 +123,7 @@
   // spinner on any button-like control without the arrow circle
   function isBtn(el) {
     if (el.closest('header[data-screen-label="Navbar"], [data-no-cta-spin], footer nav, [role="tablist"]')) return false;
-    if (el.hasAttribute('aria-pressed') || el.hasAttribute('aria-expanded') || el.getAttribute('role') === 'tab' || el.disabled) return false;
+    if (el.hasAttribute('aria-haspopup') || el.hasAttribute('aria-pressed') || el.hasAttribute('aria-expanded') || el.getAttribute('role') === 'tab' || el.disabled) return false;
     if (el.querySelector('svg path[d="M5 12h14M13 6l6 6-6 6"]')) return false;
     var cs = getComputedStyle(el), r = el.getBoundingClientRect();
     if (r.height < 38 || r.height > 70 || r.width < 80 || parseFloat(cs.borderTopLeftRadius) < 8) return false;

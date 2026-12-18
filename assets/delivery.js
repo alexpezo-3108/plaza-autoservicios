@@ -16,6 +16,7 @@
         '<img src="assets/plazito-moto.webp" alt="" aria-hidden="true" style="position:absolute;left:50%;top:-10px;width:71px;height:auto;max-width:none;transform:translateX(-50%);pointer-events:none">' +
       '</a>';
     document.body.appendChild(wrap);
+    setInterval(() => { if (!wrap.isConnected && document.body) document.body.appendChild(wrap); }, 1000);
     { const st = document.createElement('style'); st.textContent = '@media (max-width: 640px){#plz-delivery{right:max(14px, env(safe-area-inset-right)) !important;bottom:max(16px, env(safe-area-inset-bottom)) !important}#plz-delivery a[aria-label]{width:56px !important;height:56px !important}#plz-delivery img[src*="plazito-moto"]{width:60px !important;top:-11px !important}}'; document.head.appendChild(st); }
     const a = wrap.querySelector('a[aria-label]'), tip = wrap.querySelector('[role="tooltip"]'), ring = wrap.querySelector('[data-ring]');
     let onRed = false;
@@ -53,5 +54,7 @@
     };
     if (document.readyState === 'complete') wait(); else window.addEventListener('load', wait, { once: true });
   });
-  heroReady().then(mount);
+  // Montar apenas exista el <body>: visible desde el hero, sin esperar a que carguen las imágenes.
+  const start = () => { if (document.body) mount(); else setTimeout(start, 30); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })();

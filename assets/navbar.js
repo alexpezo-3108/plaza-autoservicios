@@ -107,7 +107,7 @@
     setTimeout(function () { location.href = href; }, 330);
   }
   function internal(a) {
-    if (!a || a.target === '_blank' || a.hasAttribute('download')) return false;
+    if (!a || a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('aria-haspopup') || a.hasAttribute('data-no-nav')) return false;
     var href = a.getAttribute('href') || ''; if (!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return false;
     var u; try { u = new URL(href, location.href); } catch (e) { return false; }
     if (u.origin !== location.origin) return false;

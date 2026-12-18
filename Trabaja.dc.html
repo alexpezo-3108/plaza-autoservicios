@@ -509,6 +509,65 @@ a:hover{color:#B81B10}
     </div>
   </div>
 </sc-if>
+<sc-if value="{{ apShow }}" hint-placeholder-val="{{ false }}">
+  <div onKeyDown="{{ apKey }}" style="position:fixed; inset:0; z-index:300; display:flex; align-items:{{ apAlign }}; justify-content:center; padding:{{ apOuterPad }}">
+    <div onClick="{{ apClose }}" aria-hidden="true" style="position:absolute; inset:0; background:rgba(14,10,8,.6); opacity:{{ apBdO }}; transition:{{ apBdTr }}"></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="ap-titulo" ref="{{ apRef }}" style="position:relative; width:100%; max-width:560px; max-height:{{ apMaxH }}; display:flex; flex-direction:column; background:#FFFFFF; border-radius:{{ apRadius }}; box-shadow:0 30px 80px -20px rgba(0,0,0,.45); transform:{{ apTf }}; transition:transform .38s cubic-bezier(.22,1,.36,1)">
+      <sc-if value="{{ apMobile }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute; top:8px; left:50%; width:40px; height:4px; margin-left:-20px; border-radius:2px; background:#E4E2DF"></span></sc-if>
+      <button type="button" ref="{{ apCloseRef }}" onClick="{{ apClose }}" aria-label="Cerrar postulación" style="position:absolute; z-index:2; top:14px; right:14px; width:40px; height:40px; border:0; border-radius:50%; background:#F2F0EE; color:#1C1A19; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .2s, transform .25s" style-hover="background:#E9E7E4; transform:scale(1.06)" style-focus="outline:3px solid #FF9015; outline-offset:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <sc-if value="{{ apDone }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="padding:56px 28px 40px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center">
+          <span aria-hidden="true" style="width:64px; height:64px; border-radius:50%; background:#E1251B; color:#FFFFFF; display:flex; align-items:center; justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <h2 id="ap-titulo" style="margin:8px 0 0; font-size:22px; font-weight:600; color:#1C1A19">¡Postulación enviada!</h2>
+          <p style="margin:0; max-width:400px; font-size:16px; line-height:1.6; font-weight:300; color:#3A3836; text-wrap:pretty">Recibimos tu postulación a <strong style="font-weight:600; color:#1C1A19">{{ apJobT }}</strong>. Nuestro equipo de RRHH se comunicará contigo en menos de 48 horas.</p>
+          <button type="button" onClick="{{ apClose }}" style="margin-top:12px; min-height:52px; padding:0 28px; border:0; border-radius:16px; background:#E1251B; color:#FFFFFF; font-family:inherit; font-size:16px; font-weight:500; cursor:pointer" style-hover="background:#C21D11" style-focus="outline:3px solid #FF9015; outline-offset:3px">Entendido</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ apForm }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ apSubmit }}" novalidate="" style="display:flex; flex-direction:column; min-height:0; flex:1">
+          <div style="overflow-y:auto; overscroll-behavior:contain; padding:{{ apBodyPad }}; display:flex; flex-direction:column; gap:14px; scrollbar-width:thin; scrollbar-color:#E4E2DF transparent">
+            <div style="padding-right:44px">
+              <p style="margin:0; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#E1251B">Estás postulando a:</p>
+              <h2 id="ap-titulo" style="margin:6px 0 0; font-size:clamp(18px, 2vw, 22px); font-weight:600; line-height:1.25; color:#1C1A19; text-wrap:pretty">{{ apJobTitle }}</h2>
+              <p style="margin:6px 0 0; font-size:14px; font-weight:300; color:#5A5754">{{ apJobMeta }}</p>
+            </div>
+            <p style="margin:4px 0 6px; font-size:15px; line-height:1.6; font-weight:300; color:#3A3836; text-wrap:pretty">{{ apJobD }}</p>
+            <div style="display:grid; grid-template-columns:{{ apCols }}; gap:12px">
+              <sc-for list="{{ apFields }}" as="f" hint-placeholder-count="4">
+                <div style="display:flex; flex-direction:column; gap:6px; min-width:0">
+                  <div style="position:relative">
+                    <label for="{{ f.id }}" style="position:absolute; z-index:1; left:15px; top:{{ f.lT }}; right:15px; font-size:{{ f.lS }}; font-weight:{{ f.lW }}; letter-spacing:{{ f.lLs }}; text-transform:{{ f.lTt }}; color:{{ f.lC }}; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none; transition:top .2s ease, font-size .2s ease, color .2s ease, letter-spacing .2s ease">{{ f.label }}</label>
+                    <input id="{{ f.id }}" type="{{ f.type }}" inputmode="{{ f.mode }}" autocomplete="{{ f.ac }}" maxlength="{{ f.max }}" placeholder="{{ f.phNow }}" value="{{ f.val }}" onChange="{{ f.on }}" onFocus="{{ f.focus }}" onBlur="{{ f.blur }}" aria-required="true" aria-invalid="{{ f.invalid }}" aria-describedby="{{ f.desc }}" style="min-height:60px; width:100%; padding:26px 14px 9px; border:1.5px solid {{ f.border }}; border-radius:10px; background:#FFFFFF; color:#1C1A19; font-family:inherit; font-size:16px; font-weight:400; transition:border-color .2s, background .2s" style-hover="border-color:#D6D4D1; background:#FCFBFA" style-focus="outline:none; border-color:#E1251B; box-shadow:0 0 0 3px rgba(225,37,27,.12)"></input>
+                  </div>
+                  <sc-if value="{{ f.hasErr }}" hint-placeholder-val="{{ false }}"><p id="{{ f.errId }}" style="margin:0; display:flex; align-items:center; gap:8px; font-size:14px; font-weight:500; color:#B81B10"><span aria-hidden="true" style="flex:none; width:18px; height:18px; border-radius:50%; background:#E1251B; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; line-height:1">!</span>{{ f.err }}</p></sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <sc-for list="{{ apArea }}" as="f" hint-placeholder-count="1">
+              <div style="position:relative">
+                <label for="{{ f.id }}" style="position:absolute; z-index:1; left:15px; top:{{ f.lT }}; right:15px; font-size:{{ f.lS }}; font-weight:{{ f.lW }}; letter-spacing:{{ f.lLs }}; text-transform:{{ f.lTt }}; color:{{ f.lC }}; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none; transition:top .2s ease, font-size .2s ease, color .2s ease, letter-spacing .2s ease">{{ f.label }}</label>
+                <textarea id="{{ f.id }}" rows="3" maxlength="600" placeholder="{{ f.phNow }}" value="{{ f.val }}" onChange="{{ f.on }}" onFocus="{{ f.focus }}" onBlur="{{ f.blur }}" style="display:block; min-height:112px; resize:vertical; line-height:1.5; width:100%; padding:28px 14px 12px; border:1.5px solid {{ f.border }}; border-radius:10px; background:#FFFFFF; color:#1C1A19; font-family:inherit; font-size:16px; font-weight:400; transition:border-color .2s, background .2s" style-hover="border-color:#D6D4D1; background:#FCFBFA" style-focus="outline:none; border-color:#E1251B; box-shadow:0 0 0 3px rgba(225,37,27,.12)"></textarea>
+              </div>
+            </sc-for>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px">
+              <p id="ap-cv-lbl" style="margin:0; font-size:15px; font-weight:600; color:#1C1A19">Adjunta tu CV</p>
+              <label for="ap-cv" onDragOver="{{ apDragOver }}" onDragLeave="{{ apDragLeave }}" onDrop="{{ apDrop }}" style="display:flex; flex-direction:column; align-items:center; gap:10px; padding:{{ apDropPad }}; border:1.5px dashed {{ apDropBd }}; border-radius:12px; background:{{ apDropBg }}; text-align:center; cursor:pointer; transition:border-color .2s, background .2s" style-hover="border-color:#E1251B; background:#FFF8F7">
+                <input id="ap-cv" type="file" accept=".pdf,.doc,.docx" onChange="{{ apOnFile }}" aria-labelledby="ap-cv-lbl" aria-describedby="{{ apCvDesc }}" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none"></input>
+                <span aria-hidden="true" style="width:48px; height:48px; border-radius:50%; background:{{ apCvIconBg }}; color:#FFFFFF; display:flex; align-items:center; justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ apCvIcon }}"></path></svg></span>
+                <span style="font-size:15px; line-height:1.45; font-weight:300; color:#1C1A19; overflow-wrap:anywhere">{{ apCvTextA }}<strong style="font-weight:600">{{ apCvTextB }}</strong></span>
+                <span style="font-size:13px; font-weight:300; color:#6B6865">{{ apCvSub }}</span>
+              </label>
+              <sc-if value="{{ apCvHasErr }}" hint-placeholder-val="{{ false }}"><p id="ap-cv-err" style="margin:0; display:flex; align-items:center; gap:8px; font-size:14px; font-weight:500; color:#B81B10"><span aria-hidden="true" style="flex:none; width:18px; height:18px; border-radius:50%; background:#E1251B; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; line-height:1">!</span>{{ apCvErr }}</p></sc-if>
+            </div>
+          </div>
+          <div style="flex:none; padding:{{ apFootPad }}; border-top:{{ apFootBd }}; background:#FFFFFF; border-radius:0 0 20px 20px">
+            <button type="submit" style="width:100%; min-height:52px; display:inline-flex; align-items:center; justify-content:center; gap:14px; border:0; border-radius:16px; background:#E1251B; color:#FFFFFF; font-family:inherit; font-size:16px; font-weight:500; cursor:pointer; box-shadow:{{ apGlow }}; transition:background .2s, box-shadow .6s ease" style-hover="background:#C21D11" style-focus="outline:3px solid #FF9015; outline-offset:3px">Postular<span aria-hidden="true" style="width:30px; height:30px; border-radius:50%; background:#FFFFFF; color:#E1251B; display:flex; align-items:center; justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+          </div>
+        </form>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;popup&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Ninguno&quot;,&quot;Club Plaza&quot;,&quot;Encuentra tu tienda&quot;],&quot;default&quot;:&quot;Ninguno&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Popups&quot;},&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Carrusel&quot;},&quot;interval&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:6,&quot;min&quot;:3,&quot;max&quot;:12,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Carrusel&quot;},&quot;overlay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.6,&quot;min&quot;:0.2,&quot;max&quot;:0.85,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Carrusel&quot;},&quot;llenarFormularios&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Pruebas&quot;}}">
 class Component extends DCLogic {
@@ -608,6 +667,80 @@ class Component extends DCLogic {
     };
     window.addEventListener('mousemove', this.onFtMove, { passive: true });
   };
+  apOpen(j) {
+    clearTimeout(this.apT);
+    this.apReturn = document.activeElement;
+    document.body.style.overflow = 'hidden';
+    this.setState({ apJob: j, apO: 0, apF: {}, apCv: null, apCvErr: '', apTried: false, apDone: false, apFoc: null }, () => requestAnimationFrame(() => requestAnimationFrame(() => { this.setState({ apO: 1 }); this.apCloseEl && this.apCloseEl.focus({ preventScroll: true }); })));
+  }
+  apCloseFn() {
+    if (!this.state.apJob) return;
+    this.setState({ apO: 0 });
+    clearTimeout(this.apT);
+    this.apT = setTimeout(() => { this.setState({ apJob: null }); document.body.style.overflow = ''; this.apReturn && this.apReturn.focus && this.apReturn.focus({ preventScroll: true }); }, 420);
+  }
+  apVals(w) {
+    const s = this.state, j = s.apJob, mob = w < 640, f = s.apF || {};
+    const v = k => (f[k] || '').trim();
+    const er = {};
+    if (!v('nombre')) er.nombre = 'Ingresa tu nombre.';
+    if (!v('apellido')) er.apellido = 'Ingresa tu apellido.';
+    if (!v('tel')) er.tel = 'Ingresa tu número de celular.'; else if (v('tel')[0] !== '9') er.tel = 'El número debe empezar con 9.'; else if (v('tel').length !== 9) er.tel = 'El celular debe tener 9 dígitos.';
+    if (!v('email')) er.email = 'Ingresa tu correo electrónico.'; else if (!v('email').includes('@')) er.email = 'El correo debe incluir “@”.'; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) er.email = 'Revisa el correo, por ejemplo nombre@gmail.com.';
+    const cvErr = s.apCvErr || (!s.apCv ? 'Adjunta tu CV para postular.' : '');
+    const ready = !Object.keys(er).length && !cvErr;
+    const show = s.apTried ? er : {};
+    const fl = (key, label, type, ph, o) => {
+      const up = !!f[key] || s.apFoc === key;
+      return { key, label, type, id: 'ap-' + key, errId: 'ap-' + key + '-err', mode: o.mode, ac: o.ac, max: o.max, val: f[key] || '',
+        hasErr: !!show[key], err: show[key] || '', invalid: show[key] ? 'true' : undefined, desc: show[key] ? 'ap-' + key + '-err' : undefined,
+        border: show[key] ? '#E1251B' : '#EEEDEB', phNow: s.apFoc === key ? ph : '',
+        lT: up ? '9px' : '19px', lS: up ? '11px' : '16px', lW: up ? 600 : 300, lLs: up ? '.06em' : '0', lTt: up ? 'uppercase' : 'none', lC: up ? '#1C1A19' : '#8A8682',
+        on: e => { let val = e.target.value; if (key === 'tel') val = val.replace(/\D/g, '').slice(0, 9); if (key === 'email') val = val.replace(/\s/g, ''); this.setState(st => ({ apF: { ...(st.apF || {}), [key]: val } })); },
+        focus: () => this.setState({ apFoc: key }), blur: () => this.setState(st => ({ apFoc: st.apFoc === key ? null : st.apFoc })) };
+    };
+    const fmt = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+    const take = file => {
+      if (!file) return;
+      if (!/\.(pdf|docx?)$/i.test(file.name)) return this.setState({ apCv: null, apCvErr: 'El archivo debe ser PDF o DOC.' });
+      if (file.size > 5 * 1048576) return this.setState({ apCv: null, apCvErr: 'El archivo supera los 5 MB.' });
+      this.setState({ apCv: { name: file.name, size: file.size }, apCvErr: '' });
+    };
+    const cvShowErr = (s.apTried || s.apCvErr) ? cvErr : '';
+    const has = !!s.apCv;
+    return {
+      apShow: !!j, apMobile: mob,
+      apAlign: mob ? 'flex-end' : 'center', apOuterPad: mob ? '0' : '24px',
+      apMaxH: mob ? '92dvh' : 'min(860px, calc(100dvh - 48px))', apRadius: mob ? '20px 20px 0 0' : '20px',
+      apTf: s.apO ? 'translateY(0)' : 'translateY(110%)', apBdO: s.apO ? 1 : 0, apBdTr: s.apO ? 'opacity .25s ease' : 'opacity .25s ease .3s',
+      apBodyPad: mob ? '28px 20px 16px' : '40px 40px 20px', apFootPad: mob ? '12px 20px calc(12px + env(safe-area-inset-bottom))' : '8px 40px 36px', apFootBd: mob ? '1px solid #EEEDEB' : '0',
+      apCols: mob ? 'minmax(0,1fr)' : 'repeat(2, minmax(0,1fr))',
+      apRef: this.apRef, apCloseRef: this.apCloseRef,
+      apClose: () => this.apCloseFn(),
+      apKey: e => { if (e.key === 'Escape') { e.stopPropagation(); this.apCloseFn(); return; } if (e.key !== 'Tab' || !this.apEl) return; const fs = [...this.apEl.querySelectorAll('button, input, textarea, select, a[href], label[for="ap-cv"]')].filter(x => !x.disabled && x.offsetParent !== null); if (!fs.length) return; const first = fs[0], last = fs[fs.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } },
+      apDone: !!s.apDone, apForm: !s.apDone,
+      apJobT: j ? j.t : '', apJobTitle: j ? j.t + ' — Plaza ' + j.loc : '', apJobMeta: j ? j.pay + ' · ' + j.loc : '', apJobD: j ? j.d : '',
+      apFields: [fl('nombre', 'Nombre', 'text', 'Tu nombre', { ac: 'given-name' }), fl('apellido', 'Apellido', 'text', 'Tu apellido', { ac: 'family-name' }), fl('tel', 'Celular', 'tel', '9XX XXX XXX', { ac: 'tel', mode: 'numeric', max: 9 }), fl('email', 'Correo electrónico', 'email', 'tucorreo@ejemplo.com', { ac: 'email', mode: 'email' })],
+      apArea: [fl('sobre', 'Cuéntanos sobre ti (opcional)', 'text', 'Experiencia previa, disponibilidad, lo que quieras contarnos…', {})],
+      apDropPad: mob ? '20px 16px' : '28px 20px', apDropBd: cvShowErr ? '#E1251B' : has ? '#1FA855' : s.apDrag ? '#E1251B' : '#D6D4D1', apDropBg: s.apDrag ? '#FFF8F7' : '#FFFFFF',
+      apCvIconBg: has ? '#1FA855' : '#3A3836', apCvIcon: has ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 16V4M7 9l5-5 5 5M5 20h14',
+      apCvTextA: has ? s.apCv.name : mob ? '' : 'Arrastra un archivo aquí o ', apCvTextB: has ? '' : mob ? 'Toca para subir tu CV' : 'haz clic aquí para subir',
+      apCvSub: has ? fmt(s.apCv.size) + ' · Toca para cambiar' : 'PDF o DOC · Máximo 5 MB',
+      apCvHasErr: !!cvShowErr, apCvErr: cvShowErr, apCvDesc: cvShowErr ? 'ap-cv-err' : undefined,
+      apOnFile: e => take(e.target.files && e.target.files[0]),
+      apDragOver: e => { e.preventDefault(); if (!s.apDrag) this.setState({ apDrag: true }); },
+      apDragLeave: () => this.setState({ apDrag: false }),
+      apDrop: e => { e.preventDefault(); this.setState({ apDrag: false }); take(e.dataTransfer.files && e.dataTransfer.files[0]); },
+      apGlow: ready ? '0 0 0 4px rgba(225,37,27,.10), 0 8px 26px -6px rgba(225,37,27,.45)' : 'none',
+      apSubmit: e => {
+        e.preventDefault();
+        if (!ready) { this.setState({ apTried: true }, () => { const k = ['nombre', 'apellido', 'tel', 'email'].find(x => er[x]); const el = document.getElementById(k ? 'ap-' + k : 'ap-cv'); if (el) { if (k) el.focus(); else { const sc = el.closest('form').firstElementChild; sc.scrollTo({ top: sc.scrollHeight, behavior: 'smooth' }); } } }); return; }
+        (this.setState({ apDone: true }), window.__plazaConfetti && window.__plazaConfetti());
+      }
+    };
+  }
+  apRef = el => { this.apEl = el; };
+  apCloseRef = el => { this.apCloseEl = el; };
   initSmoothScroll() {
     if (this.onWheel || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer: fine)').matches) return;
     let target = window.scrollY, cur = target, raf = null;
@@ -1738,7 +1871,7 @@ class Component extends DCLogic {
       emJobs: shown.map(([a, t, pay, loc, d]) => ({
         area: a, t, pay, loc, d, aria: 'Postular a ' + t,
         chipBg: a === 'Operaciones' ? '#FFF1E3' : '#E7F6EC', chipColor: a === 'Operaciones' ? '#A34E00' : '#1E6B37',
-        apply: () => { window.location.href = 'Vacantes.dc.html?postular=' + encodeURIComponent(t) + '&loc=' + encodeURIComponent(loc); }
+        apply: () => this.apOpen({ area: a, t, pay, loc, d })
       })),
       emShowMore: true, emTotal: this.tbJobs.length, emAllLabel: 'Ver todos los empleos (' + this.tbJobs.length + ')',
       emExpanded: expanded ? 'true' : 'false',
@@ -1886,6 +2019,7 @@ class Component extends DCLogic {
       ...this.cnVals(w),
       ...this.nvVals(w),
       ...this.tbVals(w),
+      ...this.apVals(w),
       ciLoops: [0, 1],
       ciNames: ['Huacho', 'Barranca', 'Huaral', 'Supe', 'Hualmay', 'Paramonga', 'Chancay', 'Végueta', 'Santa María', 'Pativilca', 'Sayán', 'Carquín', 'Aucallama', 'Oyón', 'Cajatambo']
         .map((n, k) => ({ n, wt: k % 2 ? 300 : 700, color: k % 2 ? '#E4E2DF' : '#FFFFFF' })),

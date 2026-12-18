@@ -58,7 +58,7 @@
 (function () {
   if (window.__plazaLenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return; window.__plazaLenis = true;
   var css = document.createElement('style');
-  css.textContent = 'html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}';
+  css.textContent = 'html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}';
   document.head.appendChild(css);
   function scrollable(n) {
     for (; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
@@ -103,8 +103,6 @@
   window.addEventListener('pageshow', function () { document.documentElement.classList.remove('pt-out'); });
   function leave(href) {
     if (reduce) { location.href = href; return; }
-    var vh = innerHeight;
-    document.querySelectorAll('section, footer').forEach(function (s) { var r = s.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh && s.animate) s.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-14px)' }], { duration: 340, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }); });
     document.documentElement.classList.add('pt-out');
     setTimeout(function () { location.href = href; }, 330);
   }

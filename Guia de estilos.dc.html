@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Light'),url('assets/fonts/MalmoSans-Light.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans'),url('assets/fonts/MalmoSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Medium'),url('assets/fonts/MalmoSans-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans SemiBold'),url('assets/fonts/MalmoSans-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Malmo Sans';src:local('Malmo Sans Bold'),url('assets/fonts/MalmoSans-Bold.woff2') format('woff2');font-weight:700 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Malmo Sans',system-ui,sans-serif;background:#F7F7F6;color:#1C1A19;-webkit-font-smoothing:antialiased}
+a{color:#E1251B}
+a:hover{color:#B81B10}
+</style>
+</helmet>
+<main style="max-width:1200px; margin:0 auto; padding:clamp(40px, 6vw, 88px) 20px 96px; display:flex; flex-direction:column; gap:56px">
+  <header style="display:flex; flex-direction:column; gap:10px">
+    <span style="font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#E1251B">Plaza Autoservicios · Para desarrollo</span>
+    <h1 style="margin:0; font-size:clamp(28px, 3.8vw, 50px); font-weight:800; line-height:1.15; text-transform:uppercase">Guía de estilos</h1>
+    <p style="margin:0; max-width:640px; font-size:16px; line-height:1.6; font-weight:300; color:#3A3836">Estilos de texto y colores que usa todo el sitio. Cada estilo tiene un nombre de clase sugerido para WordPress; el archivo <code>assets/estilos-plaza.css</code> los trae listos.</p>
+  </header>
+
+  <section style="display:flex; flex-direction:column; gap:16px">
+    <h2 style="margin:0; font-size:clamp(22px, 2.4vw, 26px); font-weight:600">Tipografía · Malmö Sans</h2>
+    <div style="display:flex; flex-direction:column; background:#FFFFFF; border-radius:16px; border:1px solid #EEEDEB">
+      <sc-for list="{{ styles }}" as="s" hint-placeholder-count="12">
+        <div style="display:grid; grid-template-columns:minmax(0, 220px) minmax(0, 1fr); gap:24px; align-items:center; padding:22px 24px; border-bottom:1px solid #EEEDEB">
+          <div style="display:flex; flex-direction:column; gap:4px; min-width:0">
+            <code style="font-size:13px; font-weight:600; color:#E1251B">{{ s.cls }}</code>
+            <span style="font-size:13px; line-height:1.5; color:#6B6865">{{ s.spec }}</span>
+            <span style="font-size:12px; line-height:1.5; color:#8A8682">{{ s.use }}</span>
+          </div>
+          <div style="min-width:0; font-size:{{ s.size }}; font-weight:{{ s.w }}; line-height:{{ s.lh }}; letter-spacing:{{ s.ls }}; text-transform:{{ s.tt }}; color:{{ s.c }}; text-wrap:pretty">{{ s.sample }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display:flex; flex-direction:column; gap:16px">
+    <h2 style="margin:0; font-size:clamp(22px, 2.4vw, 26px); font-weight:600">Colores</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:16px">
+      <sc-for list="{{ colors }}" as="c" hint-placeholder-count="8">
+        <div style="display:flex; flex-direction:column; background:#FFFFFF; border-radius:12px; overflow:hidden; border:1px solid #EEEDEB">
+          <div style="height:72px; background:{{ c.hex }}"></div>
+          <div style="padding:12px 14px; display:flex; flex-direction:column; gap:2px">
+            <span style="font-size:14px; font-weight:600">{{ c.name }}</span>
+            <code style="font-size:13px; color:#6B6865">{{ c.hex }}</code>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display:flex; flex-direction:column; gap:12px">
+    <h2 style="margin:0; font-size:clamp(22px, 2.4vw, 26px); font-weight:600">Reglas</h2>
+    <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6; font-weight:300; color:#3A3836">
+      <li>Los títulos de sección (H2) van en 2 líneas: la primera en Light y oscura, la segunda en ExtraBold y roja, ambas en mayúsculas.</li>
+      <li>El Home usa una versión un poco más grande del H2. Las internas usan la estándar.</li>
+      <li>Ningún texto baja de 11px. Los textos de 11px son solo etiquetas en mayúsculas.</li>
+      <li>Los botones usan 15–16px Medium y bordes de 16px.</li>
+      <li>Los tamaños con <code>clamp()</code> escalan con la pantalla: el mínimo es para mobile y el máximo para pantallas grandes.</li>
+    </ul>
+  </section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const S = (cls, size, w, lh, use, sample, o = {}) => ({ cls, size, w, lh, use, sample, ls: o.ls || 'normal', tt: o.tt || 'none', c: o.c || '#1C1A19', spec: ((m => m ? m[1].trim() + ' → ' + m[2].trim() : size)(size.match(/^clamp\(([^,]+),.*,\s*([^,]+)\)$/))) + ' · ' + w + ' · ' + lh });
+    return {
+      styles: [
+        S('.pz-display', 'clamp(32px, min(7vw, 7.2vh), 68px)', 800, '1.02', 'H1 del hero del Home', 'Somos de aquí. Somos Plaza.', { tt: 'uppercase', ls: '-0.015em' }),
+        S('.pz-h1', 'clamp(28px, 3.8vw, 50px)', 800, '1.15', 'H1 del hero de las internas', 'Trabaja con nosotros', { tt: 'uppercase', ls: '-0.01em' }),
+        S('.pz-h2-a', 'clamp(28px, 2.5vw, 42px)', 300, '1.04', 'H2, línea 1', 'Categorías que', { tt: 'uppercase', ls: '-0.01em' }),
+        S('.pz-h2-b', 'clamp(36px, 3.33vw, 56px)', 800, '1.04', 'H2, línea 2', 'Manejamos', { tt: 'uppercase', ls: '-0.015em', c: '#E1251B' }),
+        S('.pz-h3', 'clamp(22px, 2.4vw, 26px)', 600, '1.25', 'Títulos de popups y bloques', 'Únete al club Plaza'),
+        S('.pz-h4', 'clamp(18px, 2vw, 22px)', 600, '1.3', 'Títulos de tarjetas grandes', 'Reponedor de tienda'),
+        S('.pz-title', '18px', 600, '1.35', 'Títulos de tarjetas', 'Plaza 28 de Julio'),
+        S('.pz-lead', 'clamp(16px, 1.25vw, 18px)', 300, '1.6', 'Bajada del hero y de las secciones', 'Tiendas cercanas, tus marcas favoritas y todo lo que necesitas.', { c: '#3A3836' }),
+        S('.pz-body', '16px', 300, '1.6', 'Párrafos e inputs', 'Nuestra historia comenzó en 2007 en Huacho.', { c: '#3A3836' }),
+        S('.pz-small', '14px', 300, '1.5', 'Descripciones de tarjetas, direcciones', 'Av. 28 de Julio 578, Huacho', { c: '#3A3836' }),
+        S('.pz-caption', '13px', 400, '1.45', 'Notas, ayudas y errores', 'Todos los campos son obligatorios.', { c: '#6B6865' }),
+        S('.pz-overline', '11px', 600, '1.25', 'Etiquetas en mayúsculas y labels de inputs', 'Categoría de interés', { tt: 'uppercase', ls: '.06em' }),
+        S('.pz-nav', 'clamp(15px, 0.95vw, 16px)', 500, '1', 'Enlaces del navbar', 'Conócenos'),
+        S('.pz-btn', '15px', 500, '1', 'Botones y CTA', 'Conoce nuestra historia')
+      ],
+      colors: [
+        { name: 'Rojo Plaza', hex: '#E1251B' }, { name: 'Rojo hover', hex: '#C21D11' }, { name: 'Amarillo Plaza', hex: '#FF9015' },
+        { name: 'Rojo suave', hex: '#FDECEA' }, { name: 'Texto', hex: '#1C1A19' }, { name: 'Texto secundario', hex: '#3A3836' },
+        { name: 'Texto terciario', hex: '#6B6865' }, { name: 'Bordes', hex: '#EEEDEB' }, { name: 'Fondo', hex: '#F7F7F6' }, { name: 'Blanco', hex: '#FFFFFF' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

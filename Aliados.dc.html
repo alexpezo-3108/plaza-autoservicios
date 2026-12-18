@@ -29,6 +29,7 @@ a{color:#E1251B}
 a:hover{color:#B81B10}
 @keyframes estrella{0%,100%{opacity:0;transform:scale(.4)}45%,55%{opacity:1;transform:scale(1)}}
 @keyframes brSpin{to{transform:rotate(360deg)}}
+@keyframes crHop{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(-6px)}40%{transform:translateY(0)}47%{transform:translateY(-2px)}}
 @keyframes cintillo{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -40,23 +41,23 @@ a:hover{color:#B81B10}
 
 <header data-screen-label="Navbar" style="position:fixed; top:12px; left:0; right:0; z-index:30; padding:0 12px; display:flex; justify-content:center">
   <div style="position:relative; width:100%; max-width:clamp(1120px, 84vw, 1640px)">
-    <nav aria-label="Principal" style="display:flex; align-items:center; height:60px; background:#FFFFFF; border-radius:16px; overflow:hidden; box-shadow:0 8px 28px rgba(20,10,5,.16)">
+    <nav aria-label="Principal" style="display:flex; align-items:center; height:60px; background:{{ navBg }}; -webkit-backdrop-filter:{{ navBlur }}; backdrop-filter:{{ navBlur }}; border-radius:16px; overflow:hidden; box-shadow:0 8px 28px rgba(20,10,5,.16); transition:background .4s ease">
       <a href="Home.dc.html" aria-label="Plaza Autoservicios, ir al inicio" onMouseEnter="{{ logoIn }}" onMouseLeave="{{ logoOut }}" onFocus="{{ logoIn }}" onBlur="{{ logoOut }}" style="position:relative; flex:none; align-self:stretch; width:176px; display:flex; align-items:center; padding-left:16px; text-decoration:none; color:#fff" style-focus="outline:3px solid #FFC23D; outline-offset:-3px">
-        <span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:0; right:-14px; background:#FF9015; clip-path:{{ logoClipO }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1)"></span>
-        <span aria-hidden="true" style="position:absolute; top:0; bottom:0; left:0; right:-14px; background:#E1251B; clip-path:{{ logoClipR }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1) .04s"></span>
-        <img src="assets/logo-plaza.svg" alt="" width="114" height="43" style="position:relative; display:block; height:32px; width:auto; margin-top:-5px">
+        <span aria-hidden="true" style="position:absolute; top:-1px; bottom:-1px; left:-1px; right:-14px; background:{{ logoStripeO }}; clip-path:{{ logoClipO }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1), background .4s ease"></span>
+        <span aria-hidden="true" style="position:absolute; top:-1px; bottom:-1px; left:-1px; right:-14px; background:{{ logoStripe }}; clip-path:{{ logoClipR }}; transition:clip-path .7s cubic-bezier(.22,1,.36,1) .04s, background .4s ease"></span>
+        <span style="position:relative; display:block; margin-top:-5px"><img src="assets/logo-plaza.svg" alt="" width="114" height="43" style="display:block; height:32px; width:auto; opacity:{{ logoWO }}; transition:opacity .4s ease"><img src="assets/logo-plaza-rojo.svg" alt="" width="114" height="43" style="position:absolute; inset:0; display:block; height:32px; width:auto; opacity:{{ logoRO }}; transition:opacity .4s ease"></span>
       </a>
 
       <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
         <ul onMouseLeave="{{ navLeave }}" style="position:relative; list-style:none; margin:0; padding:0 8px; flex:1; display:flex; justify-content:center; align-items:center; gap:2px">
-          <li role="presentation" aria-hidden="true" style="position:absolute; top:50%; left:0; height:40px; width:{{ pillW }}; transform:{{ pillT }}; opacity:{{ pillO }}; background:#FDECEA; border-radius:10px; pointer-events:none; transition:{{ pillTrans }}"></li>
+          <li role="presentation" aria-hidden="true" style="position:absolute; top:50%; left:0; height:40px; width:{{ pillW }}; transform:{{ pillT }}; opacity:{{ pillO }}; background:{{ pillBg }}; border-radius:10px; pointer-events:none; transition:{{ pillTrans }}"></li>
           <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
             <li style="position:relative">
-              <a href="{{ l.href }}" onClick="{{ l.click }}" aria-current="{{ l.current }}" onMouseEnter="{{ l.enter }}" onFocus="{{ l.enter }}" onBlur="{{ navLeave }}" style="display:flex; align-items:center; gap:6px; min-height:40px; padding:0 11px; border-radius:10px; font-size:14px; font-weight:500; white-space:nowrap; text-decoration:none; color:{{ l.color }}; transition:color .25s" style-focus="outline:3px solid #FF9015; outline-offset:1px">{{ l.label }}<span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:#E1251B; display:{{ l.dotD }}"></span></a>
+              <a href="{{ l.href }}" onClick="{{ l.click }}" aria-current="{{ l.current }}" onMouseEnter="{{ l.enter }}" onFocus="{{ l.enter }}" onBlur="{{ navLeave }}" style="display:flex; align-items:center; gap:6px; min-height:40px; padding:0 11px; border-radius:10px; font-size:clamp(15px, 0.95vw, 16px); font-weight:500; white-space:nowrap; text-decoration:none; color:{{ l.color }}; transition:color .25s" style-focus="outline:3px solid #FF9015; outline-offset:1px">{{ l.label }}</a>
             </li>
           </sc-for>
         </ul>
-        <a href="Ubicaciones.dc.html" style="flex:none; margin-right:10px; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; border-radius:16px; background:#E1251B; color:#FFFFFF; font-size:15px; font-weight:500; text-decoration:none; transition:background .2s" style-hover="background:#C21D11; color:#FFFFFF" style-focus="outline:3px solid #FF9015; outline-offset:2px">
+        <a href="Ubicaciones.dc.html" style="flex:none; margin-right:10px; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; border-radius:16px; background:{{ navCtaBg }}; color:{{ navCtaCol }}; font-size:clamp(15px, 0.95vw, 16px); font-weight:500; text-decoration:none; transition:background .3s, color .3s" style-hover="filter:brightness(.95)" style-focus="outline:3px solid #FF9015; outline-offset:2px">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
           Encontrar tienda
         </a>
@@ -64,7 +65,7 @@ a:hover{color:#B81B10}
 
       <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ true }}">
         <span style="flex:1"></span>
-        <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="menu-movil" aria-label="{{ menuLabel }}" style="flex:none; width:48px; height:48px; margin-right:6px; display:flex; align-items:center; justify-content:center; border:0; border-radius:12px; background:#FDECEA; color:#E1251B; cursor:pointer" style-focus="outline:3px solid #FF9015; outline-offset:1px">
+        <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="menu-movil" aria-label="{{ menuLabel }}" style="flex:none; width:48px; height:48px; margin-right:6px; display:flex; align-items:center; justify-content:center; border:0; border-radius:12px; background:{{ burgBg }}; color:#E1251B; cursor:pointer; transition:background .3s" style-focus="outline:3px solid #FF9015; outline-offset:1px">
           <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
           </sc-if>
@@ -100,10 +101,6 @@ a:hover{color:#B81B10}
 
   <section id="inicio" data-screen-label="Hero Aliados" aria-labelledby="al-hero-titulo" tabindex="-1" style="position:relative; display:flex; min-height:{{ alHeroH }}; overflow:hidden; background:#6E6E6E; outline:none">
     <div ref="{{ cnHeroImgRef }}" aria-hidden="true" style="position:absolute; inset:0; background:#8E8E8C; transform-origin:50% 35%; will-change:transform">
-      <span aria-hidden="true" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#C9C9C6">
-              <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="9.5" r="1.8"></circle><path d="M21 16l-5.5-5.5L5 20"></path></svg>
-              <span style="font-family:ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:.04em">IMAGEN HERO · EQUIPO EN TIENDA</span>
-            </span>
     </div>
     <div aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,12,6,.45) 0%, rgba(22,12,6,.55) 60%, rgba(22,12,6,.68) 100%)"></div>
     <div ref="{{ cnHeroTxtRef }}" style="position:relative; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:{{ alHeroPad }}; text-align:center; color:#FFFFFF">
@@ -135,7 +132,7 @@ a:hover{color:#B81B10}
       <h2 id="al-marcas" style="margin:0; white-space:nowrap; font-size:clamp(10px, 2.8vw, 13px); font-weight:500; letter-spacing:clamp(.02em, .6vw, .06em); text-transform:uppercase; color:#8E8A86; text-align:center">Marcas que confían en nosotros</h2>
       <span aria-hidden="true" style="flex:0 1 180px; height:1px; background:#E3E1DE"></span>
     </div>
-    <div style="position:relative; overflow:hidden; margin-top:28px; -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%)">
+    <div style="position:relative; overflow:hidden; max-width:clamp(1120px, 84vw, 1640px); margin:40px auto 0; -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%)">
       <div style="display:flex; width:max-content; animation:cintillo 40s linear infinite" style-hover="animation-play-state:paused">
         <sc-for list="{{ ciLoops }}" as="loop" hint-placeholder-count="2">
           <ul aria-hidden="{{ loop.hidden }}" style="list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:clamp(28px, 4vw, 64px); padding-right:clamp(28px, 4vw, 64px); flex:none">
@@ -176,7 +173,7 @@ a:hover{color:#B81B10}
                 <div aria-hidden="true" style="position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none">
                   <img src="assets/deco-nv-211.svg" alt="" style="position:absolute; top:0; left:0; width:clamp(80px, 7vw, 110px); height:auto; opacity:.7"></img>
                 </div>
-                <h3 style="margin:0; font-size:clamp(20px, 1.8vw, 26px); font-weight:600; color:#1C1A19">{{ p.title }}</h3>
+                <h3 style="margin:0; font-size:clamp(22px, 2.4vw, 26px); font-weight:600; color:#1C1A19">{{ p.title }}</h3>
                 <p style="margin:0; font-size:15px; font-weight:600; color:#E1251B">{{ p.kicker }}</p>
                 <p style="margin:0; max-width:460px; font-size:16px; line-height:1.6; font-weight:300; color:#3A3836; text-wrap:pretty">{{ p.desc }}</p>
                 <ul style="list-style:none; margin:8px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px">
@@ -323,7 +320,7 @@ a:hover{color:#B81B10}
                 <path d="{{ nb }}" fill="#ECE4D1" stroke="#F7F2E8" stroke-width="{{ crStroke }}" stroke-linejoin="round"></path>
               </sc-for>
               <sc-for list="{{ crProv }}" as="pv" hint-placeholder-count="0">
-                <path d="{{ pv.d }}" fill="{{ pv.fill }}" stroke="#FFFFFF" stroke-width="{{ crStroke }}" stroke-linejoin="round" style="transition:fill .5s ease"></path>
+                <path d="{{ pv.d }}" fill="{{ pv.fill }}" stroke="{{ pv.stroke }}" stroke-width="{{ crStroke }}" stroke-linejoin="round" style="transition:fill .5s ease"></path>
               </sc-for>
               </g>
               <sc-for list="{{ crProv }}" as="pv" hint-placeholder-count="0">
@@ -331,8 +328,9 @@ a:hover{color:#B81B10}
               </sc-for>
             </svg>
             <sc-for list="{{ crPins }}" as="pn" hint-placeholder-count="0">
-              <span aria-hidden="true" title="{{ pn.title }}" style="position:absolute; left:{{ pn.x }}; top:{{ pn.y }}; width:16px; height:16px; margin:{{ pn.mt }} 0 0 {{ pn.ml }}; scale:{{ crPinScale }}; border-radius:50%; background:#FFFFFF; box-shadow:0 3px 8px rgba(28,26,25,.3); display:flex; align-items:center; justify-content:center; opacity:{{ pn.o }}; transform:{{ pn.tf }}; transition:opacity .35s ease, transform .45s cubic-bezier(.34,1.4,.5,1)">
-                <span style="width:12px; height:12px; border-radius:50%; background:{{ pn.c }}"></span>
+              <span aria-hidden="true" title="{{ pn.title }}" style="position:absolute; left:{{ pn.x }}; top:{{ pn.y }}; width:16px; height:16px; margin:{{ pn.mt }} 0 0 {{ pn.ml }}; scale:{{ crPinScale }}; border-radius:50%; background:{{ pn.pinBg }}; box-shadow:{{ pn.pinSh }}; display:flex; align-items:center; justify-content:center; opacity:{{ pn.o }}; transform:{{ pn.tf }}; transition:opacity .35s ease, transform .45s cubic-bezier(.34,1.4,.5,1)">
+                <span style="width:12px; height:12px; border-radius:50%; background:{{ pn.c }}; display:{{ pn.dotD }}"></span>
+                <sc-if value="{{ pn.ico }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; left:50%; bottom:{{ pn.bb }}; width:{{ pn.bs }}; height:{{ pn.bs }}; margin-left:{{ pn.bm }}; border-radius:50%; background:#FFFFFF; box-shadow:0 4px 10px rgba(28,26,25,.22); display:flex; align-items:center; justify-content:center; animation:crHop 1.6s cubic-bezier(.3,.7,.3,1) infinite; animation-delay:{{ pn.delay }}"><span style="display:block; width:{{ pn.is }}; height:{{ pn.is }}; background:{{ pn.c }}; -webkit-mask:url({{ pn.src }}) center / contain no-repeat; mask:url({{ pn.src }}) center / contain no-repeat"></span><span style="position:absolute; left:50%; bottom:-3px; width:6px; height:6px; margin-left:-3px; background:#FFFFFF; transform:rotate(45deg); border-radius:0 0 2px 0"></span></span></sc-if>
               </span>
             </sc-for>
             <sc-for list="{{ crCityLabels }}" as="cl" hint-placeholder-count="0">
@@ -346,7 +344,7 @@ a:hover{color:#B81B10}
         <img src="assets/deco-gaviotas.svg" alt="" aria-hidden="true" style="position:absolute; right:clamp(10px, 1.6vw, 28px); top:10px; width:clamp(150px, 12vw, 200px); height:auto; pointer-events:none"></img>
         <div style="position:relative; display:flex; flex-direction:column; gap:6px">
           <p style="margin:0; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#FFFFFF">Brochure</p>
-          <h2 style="margin:0; font-size:clamp(22px, 2.2vw, 28px); font-weight:800; text-transform:uppercase; letter-spacing:-0.01em">Plaza Autoservicios 2026</h2>
+          <h2 style="margin:0; font-size:clamp(22px, 2.4vw, 26px); font-weight:800; text-transform:uppercase; letter-spacing:-0.01em">Plaza Autoservicios 2026</h2>
           <p style="margin:0; font-size:15px; line-height:1.5; font-weight:400; color:#FFFFFF; text-wrap:pretty">Conoce nuestra cobertura, formatos y oportunidades para tu marca.</p>
         </div>
         <a href="#brochure" onClick="{{ brClick }}" aria-busy="{{ brBusy }}" aria-label="{{ brAria }}" style="position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; min-width:220px; padding:0 24px; border-radius:16px; background:#FFFFFF; color:#E1251B; font-size:16px; font-weight:500; text-decoration:none; cursor:{{ brCursor }}; transition:background .2s" style-hover="background:#FFF1EF; color:#E1251B" style-focus="outline:3px solid #FFC23D; outline-offset:3px">
@@ -381,7 +379,7 @@ a:hover{color:#B81B10}
           </button></sc-if>
         <ul ref="{{ ctTrackRef }}" onScroll="{{ ctOnScroll }}" style="flex:1; min-width:0; list-style:none; margin:0; padding:6px 2px 10px; display:{{ ctDisp }}; grid-template-columns:{{ ctGridCols }}; row-gap:{{ ctRowGap }}; gap:{{ ctGap }}; overflow-x:{{ ctOv }}; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none">
           <sc-for list="{{ ctItems }}" as="c" hint-placeholder-count="6">
-            <li style="flex:none; width:{{ ctItemW }}; scroll-snap-align:start; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center">
+            <li aria-hidden="{{ c.hid }}" style="flex:none; width:{{ ctItemW }}; scroll-snap-align:start; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center">
               <span aria-hidden="true" style="width:{{ ctRing }}; height:{{ ctRing }}; border-radius:50%; border:1.5px solid #E1251B; display:flex; align-items:center; justify-content:center; transition:transform .35s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.06)">
                 <span style="width:72%; height:72%; border-radius:50%; background:#E1251B; color:#FFFFFF; display:flex; align-items:center; justify-content:center">
                   <span style="display:block; width:44%; height:44%; background:#FFFFFF; -webkit-mask:url({{ c.src }}) center / contain no-repeat; mask:url({{ c.src }}) center / contain no-repeat"></span>
@@ -667,7 +665,7 @@ a:hover{color:#B81B10}
 
     <div aria-hidden="true" style="position:relative; margin:{{ ftArtMargin }}; display:flex; justify-content:center; pointer-events:none">
       <div style="position:relative; width:min(100%, 1240px)">
-        <img src="assets/footer-iglesia.webp" alt="" style="display:block; width:100%; height:auto"></img>
+        <img src="assets/footer-iglesia.png" alt="" style="display:block; width:100%; height:auto"></img>
         <div ref="{{ ftStarRef }}" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none"><sc-for list="{{ ftStars }}" as="s" hint-placeholder-count="0">
           <span style="position:absolute; left:{{ s.x }}; top:{{ s.y }}; width:{{ s.size }}; height:{{ s.size }}; margin:{{ s.m }}; opacity:0; animation:estrella {{ s.dur }} ease-in-out {{ s.delay }} infinite">
             <sc-if value="{{ s.sparkle }}" hint-placeholder-val="{{ false }}">
@@ -765,7 +763,7 @@ class Component extends DCLogic {
     ['Aliados', 'Aliados.dc.html'], ['Trabaja con nosotros', 'Trabaja.dc.html']
   ];
 
-  stats = [['+', 30, '', 'Tiendas activas'], ['', 15, '', 'Distritos'], ['', 6, '', 'Provincias'], ['', 17, '+', 'Años en el Norte Chico']];
+  stats = [['', 33, '', 'Tiendas activas'], ['', 15, '', 'Distritos'], ['', 6, '', 'Provincias'], ['', 19, '', 'Años en el Norte Chico']];
   fav = [5, 4, 5, 3, 4, 5].map((nt, k) => ({
     title: 'Ejemplo ' + (k + 1),
     tags: Array.from({ length: nt }, (_, j) => 'Etiqueta ' + (j + 1)),
@@ -1137,6 +1135,7 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    window.addEventListener('scroll', this.onNavScroll, { passive: true }); this.onNavScroll();
     this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (this.mq.matches) this.setState({ paused: true });
     this.onResize = () => {
@@ -1204,6 +1203,7 @@ class Component extends DCLogic {
     this._lastMenu = open;
   }
   componentWillUnmount() {
+    window.removeEventListener('scroll', this.onNavScroll);
     if (this.onFtMove) window.removeEventListener('mousemove', this.onFtMove);
     clearInterval(this.timer);
     clearTimeout(this.pt);
@@ -1516,7 +1516,7 @@ class Component extends DCLogic {
       ftGroups: [
         ['ft-nav', 'Navegación', [['Inicio', 'Home.dc.html'], ['Conócenos', 'Conocenos.dc.html'], ['Novedades', 'Novedades.dc.html'], ['Aliados', 'Aliados.dc.html'], ['Trabaja con nosotros', 'Trabaja.dc.html'], ['Ubicaciones', 'Ubicaciones.dc.html']]],
         ['ft-cliente', 'Servicio al cliente', [['Comprobante electrónico', 'Legal.dc.html?doc=comprobante']], ['ft-corp', 'Corporativo', [['Venta corporativa', 'VentaCorporativa.dc.html']]]],
-        ['ft-legal', 'Legal', [['Políticas de privacidad', 'Legal.dc.html?doc=privacidad'], ['Políticas de devoluciones', 'Legal.dc.html?doc=devoluciones']]]
+        ['ft-legal', 'Legal', [['Políticas de privacidad', 'Legal.dc.html?doc=privacidad']]]
       ].map(([id, title, links, sub]) => ({ id, title, links: links.map(([label, href]) => ({ label, href })), hasSub: !!sub, sub: sub ? { id: sub[0], title: sub[1], links: sub[2].map(([label, href]) => ({ label, href })) } : { links: [] } }))
     };
   }
@@ -2032,7 +2032,8 @@ class Component extends DCLogic {
     this.alIO.observe(el);
   };
   paBoxRef = el => { this.paBox = el; };
-  ctTrackRef = el => { this.ctTrack = el; };
+  ctTrackRef = el => { this.ctTrack = el; if (el) requestAnimationFrame(() => this.ctFix(true)); };
+  ctFix = init => { const tr = this.ctTrack, W = this._ctSetW; if (!tr || !W || !this._ctLoop) return; let d = 0; if (init && tr.scrollLeft < W * 0.5) d = W; else if (tr.scrollLeft < W * 0.5) d = W; else if (tr.scrollLeft > W * 1.5) d = -W; if (!d) return; tr.style.scrollBehavior = 'auto'; tr.style.scrollSnapType = 'none'; tr.scrollLeft += d; requestAnimationFrame(() => { tr.style.scrollBehavior = ''; tr.style.scrollSnapType = ''; }); };
   pcBtnRef = el => { this.pcBtn = el; };
   gal = [
     ['Activaciones de marca', 'Dinámicas en tienda que acercan tu marca a las familias del Norte Chico.'],
@@ -2097,7 +2098,7 @@ class Component extends DCLogic {
     if (!this._alTipScroll && typeof window !== 'undefined') { this._alTipScroll = () => { if (this.state.alTip && !this.state.alTip.off) this.setState({ alTip: { ...this.state.alTip, off: true } }); }; window.addEventListener('scroll', this._alTipScroll, { passive: true }); }
     const s = this.state, xl = w >= 1024, md = w >= 640, I = this.alI;
     const P = s.alP ?? 0, t = s.paT || 0, vi = s.vmI ?? 0;
-    const stats = [['+', 30, '', 'Tiendas activas'], ['', 6, '', 'Provincias'], ['+', 15, 'k', 'Transacciones diarias'], ['+', 5, 'k', 'SKU activos'], ['', 100, '', 'Tiendas al 2030']];
+    const stats = [['', 33, '', 'Tiendas activas'], ['', 6, '', 'Provincias'], ['+', 15, 'k', 'Transacciones diarias'], ['+', 5, 'k', 'SKU activos'], ['', 100, '', 'Tiendas al 2030']];
     const fmts = [
       ['Plaza Market Súper Ahorro', 'Nuestro formato más grande.', 'Mayor amplitud de surtido y enfoque en ahorro para compras de abastecimiento.', ['15+ tiendas', 'Surtido +3K SKUs', 'Zonas urbanas']],
       ['Plaza Market', 'Nuestro formato de barrio.', 'Equilibrio entre cercanía, surtido y compra cotidiana.', ['10+ tiendas', 'Surtido +2K SKUs', 'Barrios residenciales']],
@@ -2124,10 +2125,11 @@ class Component extends DCLogic {
     ], n = vm.length;
     const vW = xl ? 440 : Math.min(340, Math.round(w * 0.78));
     const vGo = k => this.setState({ vmI: ((k % n) + n) % n });
-    const cats = [['Abarrotes', 'assets/al-path132.svg'], ['Bebidas', 'assets/al-g33.svg'], ['Limpieza', 'assets/al-g37.svg'], ['Cuidado personal', 'assets/al-g38.svg'], ['Lácteos y huevos', 'assets/al-g34.svg']];
+    const cats = [['Antojo', 'assets/cat-antojo.svg'], ['Bazar', 'assets/cat-bazar.svg'], ['Bebidas C/A', 'assets/cat-bebidas-ca.svg'], ['Bebidas S/A', 'assets/al-g33.svg'], ['Cuidado personal', 'assets/al-g38.svg'], ['Desayuno', 'assets/cat-desayuno.svg'], ['Fast food', 'assets/cat-fast-food.svg'], ['Helados', 'assets/cat-helados.svg'], ['Limpieza', 'assets/al-g37.svg'], ['Mascotas', 'assets/cat-mascotas.svg'], ['Perecibles y congelados', 'assets/cat-perecibles.svg'], ['Primera necesidad', 'assets/al-path132.svg']];
     const ring = xl ? 104 : 88, itemW = xl ? 160 : 112, gapPx = xl ? 24 : 12;
     const trackW = Math.min(w - 40, xl ? Math.min(w * 0.84, 1640) : w) - (md ? 120 : 0);
     const perView = Math.max(1, Math.floor((trackW + gapPx) / (itemW + gapPx)));
+    this._ctLoop = false; this._ctSetW = cats.length * (itemW + gapPx); if (md && this.ctTrack && this.ctTrack.scrollLeft < 1) requestAnimationFrame(() => this.ctFix(true));
     const ctPages = Math.max(1, Math.ceil(cats.length / perView)), ctPage = Math.min(s.ctP || 0, ctPages - 1);
     const scrollTrack = d => { const tr = this.ctTrack; if (tr) tr.scrollBy({ left: d * tr.clientWidth * 0.9, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
     const crS = [['33', 'Tiendas Plaza'], ['1', 'Centro de distribución'], ['1', 'Centro de acopio'], ['6', 'Provincias']], ci = (s.crI || 0) % crS.length;
@@ -2258,24 +2260,24 @@ class Component extends DCLogic {
       crHoldOn: () => { this.crHold = true; this.crAnim && this.crAnim.pause(); },
       crHoldOff: () => { this.crHold = false; if (this.crAnim && this.crAnim.playState === 'paused') this.crAnim.play(); else this.crAuto(); },
       ...(() => {
-        const cities = [["Huacho",42.25,75.68,["t","d","a"]],["Sayán",61.95,76.72,["t"]],["Churín",77.17,64.33,["t"]],["Huaral",61.23,90.61,["t"]],["Chancay",58.23,93.3,["t"]],["Barranca",34.81,61.99,["t"]],["Supe",37.15,63.76,["t"]],["Paramonga",31.99,59.03,["t"]],["Huarmey",16.16,35.73,["t"]],["Casma",8.86,12.88,["t"]]];
-        const cityProv = { Huacho: 'Huaura', 'Sayán': 'Huaura', 'Végueta': 'Huaura', Humaya: 'Huaura', 'Churín': 'Oyón', Huaral: 'Huaral', Chancay: 'Huaral', Barranca: 'Barranca', Supe: 'Barranca', Paramonga: 'Barranca', Huarmey: 'Huarmey', Casma: 'Casma', 'Oyón': 'Oyón' };
+        const cities = [["Huacho",44.6,75.69,["t"]],["Huaura",54.4,73.5,["d","a"]],["Sayán",61.95,76.73,["t"]],["Churín",77.16,64.35,["t"]],["Huaral",61.23,90.62,["t"]],["Chancay",60.0,93.31,["t"]],["Barranca",37.2,62.04,["t"]],["Supe",39.4,63.77,["t"]],["Paramonga",34.8,59.12,["t"]],["Huarmey",19.5,35.73,["t"]],["Casma",11.8,12.88,["t"]]];
+        const cityProv = { Huaura: 'Huaura', Huacho: 'Huaura', 'Sayán': 'Huaura', 'Végueta': 'Huaura', Humaya: 'Huaura', 'Churín': 'Oyón', Huaral: 'Huaral', Chancay: 'Huaral', Barranca: 'Barranca', Supe: 'Barranca', Paramonga: 'Barranca', Huarmey: 'Huarmey', Casma: 'Casma', 'Oyón': 'Oyón' };
         const col = { t: '#E1251B', d: '#1E8A47', a: '#2B5FD9' }, nm = { t: 'Tienda Plaza', d: 'Centro de distribución', a: 'Centro de acopio' };
         const pins = [];
         cities.forEach(([n, x, y, types]) => {
           const vis = types.filter(ty => !s.crF || s.crF === ty);
           types.forEach(ty => {
             const show = vis.includes(ty), idx = vis.indexOf(ty), cnt = vis.length;
-            pins.push({ x: x + '%', y: y + '%', c: col[ty], title: nm[ty] + ' · ' + n, o: show ? 1 : 0, tf: show ? 'scale(1)' : 'scale(.4)', off: show ? (idx - (cnt - 1) / 2) * 19 : 0 });
+            const solo = !!s.crF && show, big = ty !== 't'; pins.push({ pinBg: solo ? 'transparent' : '#FFFFFF', pinSh: solo ? 'none' : '0 3px 8px rgba(28,26,25,.3)', dotD: solo ? 'none' : 'block', bb: solo ? '2px' : 'calc(100% + 4px)', bs: big ? '34px' : solo ? '26px' : '22px', bm: big ? '-17px' : solo ? '-13px' : '-11px', is: big ? '18px' : solo ? '14px' : '12px', ico: !!s.crF && show, src: { t: 'assets/cr-g30.svg', d: 'assets/cr-g27.svg', a: 'assets/cr-g31.svg' }[ty], delay: (pins.length % 7) * 0.18 + 's', x: x + '%', y: y + '%', c: col[ty], title: nm[ty] + ' · ' + n, o: show ? 1 : 0, tf: show ? 'scale(1)' : 'scale(.4)', off: show ? (idx - (cnt - 1) / 2) * 19 : 0 });
           });
         });
         const shown = cities.filter(c => c[3].some(ty => !s.crF || s.crF === ty));
         const sel = cities.filter(c => c[3].some(ty => !s.crF || s.crF === ty));
         const xs = sel.map(c => c[1]), ys = sel.map(c => c[2]);
         const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-        const spanX = Math.max(8, Math.max(...xs) - Math.min(...xs)), spanY = Math.max(8, Math.max(...ys) - Math.min(...ys));
+        const spanX = Math.max(28, Math.max(...xs) - Math.min(...xs)), spanY = Math.max(24, Math.max(...ys) - Math.min(...ys));
         const mapW = xl ? 900 : md ? 760 : 620, mapH = mapW * 1009 / 800, boxH = xl ? 420 : md ? 380 : 320, boxW = xl ? Math.min(w * 0.84, 1640) * 0.6 : w - 40;
-        const z = Math.max(0.2, Math.min(2.2, Math.min((boxW * 0.8 - 40) / (spanX / 100 * mapW), (boxH - 80) / (spanY / 100 * mapH))));
+        const z = Math.max(0.2, Math.min(2.2, Math.min((boxW * 0.8 - 40) / (spanX / 100 * mapW), (boxH - 130) / (spanY / 100 * mapH))));
         return {
           crMapW: mapW + 'px',
           crPinScale: (1 / z).toFixed(3),
@@ -2287,23 +2289,22 @@ class Component extends DCLogic {
             const warm = ['#FDE3E0', '#FFE9D6', '#FCEFD2', '#FBE0DC', '#FFE4CC', '#FDEBE1', '#FCDCD6'][k % 7];
             const hit = s.crF && types.includes(s.crF);
             const soft = { t: '#FBD9D5', d: '#D4EEDC', a: '#D9E4F9' };
-            return { ...p, fill: s.crF ? (hit ? tint[s.crF] : soft[s.crF]) : warm, lblColor: s.crF ? (hit ? '#1C1A19' : '#B5B2AE') : '#B35A00' };
+            return { ...p, stroke: s.crF && !hit ? '#F7F2E8' : '#FFFFFF', fill: s.crF ? (hit ? tint[s.crF] : '#ECE4D1') : warm, lblColor: s.crF ? (hit ? '#1C1A19' : '#B5B2AE') : '#B35A00' };
           }),
-          crCam: 'scale(' + z.toFixed(3) + ') translate(' + (-cx / 100 * mapW).toFixed(1) + 'px, ' + (-cy / 100 * mapH).toFixed(1) + 'px)',
+          crCam: 'scale(' + z.toFixed(3) + ') translate(' + (-cx / 100 * mapW).toFixed(1) + 'px, ' + (-cy / 100 * mapH + (s.crF ? 16 / z : 0)).toFixed(1) + 'px)',
           crPins: (() => {
             const pp = pins.map(p => ({ ...p, px: parseFloat(p.x) / 100 * mapW * z + p.off, py: parseFloat(p.y) / 100 * mapH * z, dx: 0, dy: 0 }));
-            const vis = pp.filter(p => p.o === 1);
+            const vis = pp.filter(p => p.o === 1), MIN = s.crF ? 28 : 18;
             for (let it = 0; it < 40; it++) {
               let moved = false;
               for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
                 const A = vis[i], B = vis[j];
                 const ax = A.px + A.dx, ay = A.py + A.dy, bx = B.px + B.dx, by = B.py + B.dy;
                 let ddx = bx - ax, ddy = by - ay, dist = Math.hypot(ddx, ddy);
-                if (dist >= 18) continue;
+                if (dist >= MIN) continue;
                 if (dist < 0.01) { ddx = 0; ddy = 1; dist = 1; }
-                const push = (18 - dist) / 2;
-                A.dx -= ddx / dist * push; A.dy -= ddy / dist * push;
-                B.dx += ddx / dist * push; B.dy += ddy / dist * push;
+                const push = (MIN - dist) / 2;
+                const sy = ddy >= 0 ? 1 : -1; A.dy -= sy * push; B.dy += sy * push;
                 moved = true;
               }
               if (!moved) break;
@@ -2314,7 +2315,7 @@ class Component extends DCLogic {
             const pos = { Huacho: 'l', 'Sayán': 'r', Huaral: 'r', Chancay: 'b', Barranca: 'l', Supe: 'b', Paramonga: 'a', Huarmey: 'r', Casma: 'r', 'Oyón': 'r' }[n] || 'b';
             const two = types.filter(ty => !s.crF || s.crF === ty).length > 1;
             const tf = { b: 'translate(0px, 20px)', a: 'translate(0px, -20px)', l: 'translate(' + (two ? -76 : -62) + 'px, 0px)', r: 'translate(' + (two ? 76 : 62) + 'px, 0px)' }[pos];
-            return { n, x: x + '%', y: y + '%', tf, align: pos === 'l' ? 'right' : pos === 'r' ? 'left' : 'center', o: types.some(ty => !s.crF || s.crF === ty) ? 1 : 0 };
+            return { n, x: x + '%', y: y + '%', tf, align: pos === 'l' ? 'right' : pos === 'r' ? 'left' : 'center', o: n !== 'Huaura' && types.some(ty => !s.crF || s.crF === ty) ? 1 : 0 };
           }),
                     crMapAria: 'Mapa de referencia del Norte Chico' + (s.crF ? ' mostrando ' + ({ t: 'tiendas', d: 'centros de distribución', a: 'centros de acopio' })[s.crF] : '') + ': ' + shown.map(c => c[0]).join(', ') + '.'
         };
@@ -2333,12 +2334,12 @@ class Component extends DCLogic {
       },
       brPad: xl ? 'clamp(28px, 3vw, 40px) clamp(32px, 4vw, 64px)' : '28px 22px',
       brDir: md ? 'row' : 'column', brAlign: md ? 'center' : 'flex-start',
-      ctArrows: md, ctArrGap: md ? '16px' : '0px', ctGap: md ? gapPx + 'px' : '24px 10px', ctItemW: md ? itemW + 'px' : 'auto', ctRing: md ? ring + 'px' : Math.min(ring, 84) + 'px', ctDisp: md ? 'flex' : 'grid', ctGridCols: md ? 'none' : 'repeat(3, minmax(0,1fr))', ctRowGap: md ? 'normal' : '24px', ctOv: md ? 'auto' : 'visible',
-      ctItems: cats.map(([tt, src]) => ({ t: tt, src })),
+      ctArrows: false, ctArrGap: '0px', ctGap: xl ? '40px 24px' : md ? '32px 20px' : '24px 10px', ctItemW: 'auto', ctRing: md ? ring + 'px' : Math.min(ring, 84) + 'px', ctDisp: 'grid', ctGridCols: xl ? 'repeat(6, minmax(0,1fr))' : md ? 'repeat(4, minmax(0,1fr))' : 'repeat(3, minmax(0,1fr))', ctRowGap: xl ? '40px' : md ? '32px' : '24px', ctOv: 'visible',
+      ctItems: [1].flatMap(r => cats.map(([tt, src]) => ({ t: tt, src, hid: r === 1 ? undefined : 'true' }))),
       ctTrackRef: this.ctTrackRef,
-      ctOnScroll: e => { const tr = e.currentTarget, max = tr.scrollWidth - tr.clientWidth; const p = max <= 0 ? 0 : Math.round((tr.scrollLeft / max) * (ctPages - 1)); if (p !== (this.state.ctP || 0)) this.setState({ ctP: p }); },
+      ctOnScroll: e => { const tr = e.currentTarget, W = this._ctSetW; clearTimeout(this._ctT); this._ctT = setTimeout(() => this.ctFix(), 140); const x = (((tr.scrollLeft - W) % W) + W) % W; const p = Math.round(x / W * ctPages) % ctPages; if (p !== (this.state.ctP || 0)) this.setState({ ctP: p }); },
       ctPrev: () => scrollTrack(-1), ctNext: () => scrollTrack(1),
-      ctDots: !md ? [] : Array.from({ length: ctPages }, (_, k) => ({ go: () => { const tr = this.ctTrack; if (tr) tr.scrollTo({ left: (tr.scrollWidth - tr.clientWidth) * (ctPages > 1 ? k / (ctPages - 1) : 0), behavior: 'smooth' }); }, label: 'Página ' + (k + 1) + ' de categorías', current: k === ctPage ? 'true' : undefined, w: k === ctPage ? '40px' : '12px', bg: k === ctPage ? '#E1251B' : '#F5CBC7' })),
+      ctDots: true ? [] : Array.from({ length: ctPages }, (_, k) => ({ go: () => { const tr = this.ctTrack; if (tr) tr.scrollTo({ left: this._ctSetW * (1 + k / ctPages), behavior: 'smooth' }); }, label: 'Página ' + (k + 1) + ' de categorías', current: k === ctPage ? 'true' : undefined, w: k === ctPage ? '40px' : '12px', bg: k === ctPage ? '#E1251B' : '#F5CBC7' })),
       exPad: xl ? 'clamp(56px, 6vw, 96px) clamp(32px, 6vw, 112px)' : '48px 16px',
       exSunL: xl ? '24%' : '-40px',
       exCols: xl ? 'repeat(4, minmax(0,1fr))' : md ? 'repeat(2, minmax(0,1fr))' : 'minmax(0,1fr)',
@@ -2367,7 +2368,7 @@ class Component extends DCLogic {
         },
         focus: () => this.setState({ pcFoc: key }),
         blur: e => { const has = (e.target.value || '').trim(); this.setState(st => ({ pcFoc: st.pcFoc === key ? null : st.pcFoc, pcTouched: has ? { ...(st.pcTouched || {}), [key]: true } : st.pcTouched })); },
-        ...(up => ({ lT: up ? '9px' : '19px', lS: up ? '11px' : '16px', lW: up ? 600 : 300, lLs: up ? '.06em' : '0', lTt: up ? 'uppercase' : 'none', lC: up ? '#1C1A19' : '#8A8682' }))(!!f[key] || this.state.pcFoc === key || type === 'date'),
+        ...(up => ({ lT: up ? '9px' : '19px', lS: up ? '11px' : '16px', lW: up ? 600 : 300, lLs: up ? '.06em' : '0', lTt: up ? 'uppercase' : 'none', lC: up ? '#1C1A19' : '#8A8682' }))(!!f[key] || this.state.pcFoc === key || type === 'date' || type === 'select'),
         phNow: this.state.pcFoc === key ? ph : ''
       })),
       pcHasFile: !!s.pcFile, pcNoFile: !s.pcFile,
@@ -2399,7 +2400,9 @@ class Component extends DCLogic {
       pcReset: () => this.setState({ pcSent: false, pcTried: false, pcTouched: {}, pcF: {}, pcFile: null, pcFileErr: '' })
     };
   }
+    onNavScroll = () => { requestAnimationFrame(() => { const h = document.querySelector('header[data-screen-label="Navbar"]'), hid = !!(h && h.__navState); if (window.scrollY <= 8) this._navPh = 0; else if (hid) { if (!this._navPh) this._navPh = 1; } else if (this._navPh === 1) this._navPh = 2; const v = this._navPh === 2; if (v !== !!this.state.navOnBody) this.setState({ navOnBody: v }); }); }; _navOld = () => { const v = false; if (v !== !!this.state.navOnBody) this.setState({ navOnBody: v }); };
   renderVals() {
+    const onBody = !!this.state.navOnBody && !this.state.menuOpen;
     const w = (typeof document !== 'undefined' && (document.documentElement.clientWidth || window.innerWidth)) || this.state.w || 390;
     const { i, menuOpen, paused, hover, focusIn } = this.state;
     const isDesktop = w >= 1180, showArrows = w >= 1280, wide = w >= 768;
@@ -2419,7 +2422,7 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       navLinks: this.links.map(([label, href], k) => ({
         label, href, current: k === 3 ? 'page' : undefined, dotD: k === 3 ? 'block' : 'none',
-        color: k === 3 || (this.state.pill.show && this.state.pill.k === k) ? '#E1251B' : '#1C1A19',
+        color: (k === 3 || (this.state.pill.show && this.state.pill.k === k)) ? (onBody ? '#FFFFFF' : '#E1251B') : (onBody ? 'rgba(255,255,255,.9)' : '#1C1A19'),
         bg: k === 3 ? '#FDECEA' : 'transparent',
         enter: e => this.navEnter(e, k),
         click: k === 1 ? this.goTop : undefined,
@@ -2435,6 +2438,9 @@ class Component extends DCLogic {
       goTop: this.goTop,
       logoIn: () => this.setState({ logoHover: true }),
       logoOut: () => this.setState({ logoHover: false }),
+      navBg: onBody ? 'rgba(225,37,27,.88)' : '#FFFFFF', navBlur: onBody ? 'blur(14px) saturate(1.2)' : 'none',
+      logoStripe: onBody ? '#FFFFFF' : '#E1251B', logoStripeO: onBody ? '#FFFFFF' : '#FF9015', logoWO: onBody ? 0 : 1, logoRO: onBody ? 1 : 0,
+      pillBg: onBody ? 'rgba(255,255,255,.18)' : '#FDECEA', navCtaBg: onBody ? '#FFFFFF' : '#E1251B', navCtaCol: onBody ? '#E1251B' : '#FFFFFF', burgBg: onBody ? '#FFFFFF' : '#FDECEA',
       logoClipO: this.state.logoHover ? 'polygon(0 0, 129px 0, 183px 100%, 0 100%)' : 'polygon(0 0, 123px 0, 176px 100%, 0 100%)',
       logoClipR: this.state.logoHover ? 'polygon(0 0, 118px 0, 171px 100%, 0 100%)' : 'polygon(0 0, 113px 0, 165px 100%, 0 100%)',
       texts: this.slides.map((s, k) => ({

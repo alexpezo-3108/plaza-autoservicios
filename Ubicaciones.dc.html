@@ -100,7 +100,7 @@ a:hover{color:#B81B10}
 
   <section id="inicio" data-screen-label="Hero Ubicaciones" aria-labelledby="ub-hero-titulo" tabindex="-1" style="position:relative; display:flex; min-height:{{ ubHeroH }}; overflow:hidden; background:linear-gradient(180deg, #E1251B 0%, #DC2016 100%); outline:none">
     <div ref="{{ cnHeroImgRef }}" aria-hidden="true" style="position:absolute; inset:0; transform-origin:70% 50%; will-change:transform">
-      <img src="assets/hero-ubicaciones.png" alt="" style="position:absolute; top:{{ ubImgTop }}; bottom:0; left:{{ ubImgLeft }}; right:{{ ubImgRight }}; width:{{ ubImgW }}; max-width:none; height:{{ ubImgH }}; object-fit:cover; object-position:{{ ubHeroPos }}; -webkit-mask-image:{{ ubImgMask }}; mask-image:{{ ubImgMask }}"></img>
+      <img src="assets/hero-ubicaciones.webp" alt="" style="position:absolute; top:{{ ubImgTop }}; bottom:0; left:{{ ubImgLeft }}; right:{{ ubImgRight }}; width:{{ ubImgW }}; max-width:none; height:{{ ubImgH }}; object-fit:cover; object-position:{{ ubHeroPos }}; -webkit-mask-image:{{ ubImgMask }}; mask-image:{{ ubImgMask }}"></img>
     </div>
     <div aria-hidden="true" style="position:absolute; inset:0; background:{{ ubHeroShade }}"></div>
     <div ref="{{ cnHeroTxtRef }}" style="position:relative; flex:1; min-width:0; display:flex; justify-content:center; padding:{{ ubHeroPad }}; color:#FFFFFF">
@@ -256,7 +256,7 @@ a:hover{color:#B81B10}
 
     <div aria-hidden="true" style="position:relative; margin:{{ ftArtMargin }}; display:flex; justify-content:center; pointer-events:none">
       <div style="position:relative; width:min(100%, 1240px)">
-        <img src="assets/footer-iglesia.png" alt="" style="display:block; width:100%; height:auto"></img>
+        <img src="assets/footer-iglesia.webp" alt="" style="display:block; width:100%; height:auto"></img>
         <div ref="{{ ftStarRef }}" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none"><sc-for list="{{ ftStars }}" as="s" hint-placeholder-count="0">
           <span style="position:absolute; left:{{ s.x }}; top:{{ s.y }}; width:{{ s.size }}; height:{{ s.size }}; margin:{{ s.m }}; opacity:0; animation:estrella {{ s.dur }} ease-in-out {{ s.delay }} infinite">
             <sc-if value="{{ s.sparkle }}" hint-placeholder-val="{{ false }}">
